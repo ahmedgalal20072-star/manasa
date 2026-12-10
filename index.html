@@ -15,7 +15,7 @@ body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;fo
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-weight:900;line-height:1.35;margin:0}
 .wrap{max-width:560px;margin:0 auto;padding-bottom:8px}
-header.app{background:var(--brand);color:#fff;min-height:385px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 26px}
+header.app{background:linear-gradient(165deg,#3A8A3E 0%,#2E7D32 48%,#1B5E20 100%);color:#fff;min-height:385px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 26px}
 header.app.blue{background:#1d4e89}
 .avatar{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);object-fit:cover;background:#fff;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--brand)}.avatar-box{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);background:var(--brand);overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:14px;flex:0 0 auto}.avatar-box img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(10px) scale(1.10);transform-origin:center center}
 .brand-name{font-size:clamp(23px,7.4vw,38px);font-weight:900;line-height:1.3;letter-spacing:-.2px;white-space:nowrap}
@@ -24,7 +24,7 @@ header.app.blue{background:#1d4e89}
 .nav a{flex:1 1 auto;text-align:center;white-space:nowrap;font-size:13px;padding:7px 4px;border-radius:999px;background:#EEF5EE;color:var(--brand-d)}
 main{padding:16px}
 .card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(20,40,20,.05);margin-bottom:14px}
-.sec-title{font-size:22px;font-weight:900;margin:6px 4px 12px}
+.sec-title{font-size:22px;font-weight:900;margin:6px 4px 12px}.sec-title{position:relative;padding-right:14px}.sec-title::before{content:'';position:absolute;right:0;top:4px;bottom:4px;width:4px;border-radius:2px;background:var(--brand)}.acc{background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(20,40,20,.05);margin:0 4px 12px;overflow:hidden}.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:20px 18px;font-size:clamp(17px,5vw,21px);font-weight:900;color:var(--brand-d)}.acc>summary::-webkit-details-marker{display:none}.acc>summary .acc-t{flex:1;text-align:right}.acc>summary::after{content:'';width:0;height:0;border-right:7px solid transparent;border-left:7px solid transparent;border-top:9px solid var(--brand);flex:0 0 auto;transition:transform .2s}.acc[open]>summary::after{transform:rotate(180deg)}.acc-b{padding:0 12px 6px}.acc-b .grade:last-child,.acc-b .subj:last-child{margin-bottom:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grades{margin:0 4px}
 .grade{background:rgba(255,255,255,.92);border-radius:18px;border:1px solid rgba(120,60,20,.27);box-shadow:0 3px 6px rgba(50,30,15,.10),0 1px 3px rgba(50,30,15,.08);height:76px;padding:10px 18px 10px 14px;display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -128,14 +128,16 @@ function home(){
     '<path d="M28 18v20" stroke="#2E7D32" stroke-width="2.4"/></svg>';
   const card = x => '<a class="grade '+(x.on?'':'off')+'" href="'+(x.on?'#/grade/'+x.id:'#/soon')+'">'+
     ICON+'<div class="nm">'+x.name+'</div></a>';
-  const g = ['إعدادي','ثانوي'].map(st=>'<div class="sec-title" style="margin:0 4px 10px">المرحلة ال'+st+'ة</div>'+
-    '<div class="grades">'+D.grades.filter(x=>x.stage===st).map(card).join('')+'</div>').join('');
+  const acc = (t,inner) => '<details class="acc"><summary><span class="acc-t">'+t+'</span></summary><div class="acc-b">'+inner+'</div></details>';
+  const g = st => D.grades.filter(x=>x.stage===st).map(card).join('');
   let s = D.subjects.filter(x=>x.g==='prep1').map(x=>'<a class="subj" href="#/subject/prep1/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
     '<div><div class="nm">'+x.name+'</div><div class="mt">'+ar(x.lessons.length)+' دروس · '+ar(x.lessons.reduce((a,l)=>a+l.questions.length,0))+' سؤال</div></div></a>').join('');
   return page(headerHTML()+navHTML()+'<main>'+
-    '<div class="sec-title">المراحل الدراسية</div>'+g+
-    '<div class="sec-title" style="margin-top:22px">مواد الصف الأول الإعدادي</div>'+s+
-    '<a class="card" href="#/bank/prep1" style="display:block"><div style="font-size:18px;font-weight:900">بنك الأسئلة</div>'+
+    '<div class="sec-title">المراحل الدراسية</div>'+
+    acc('المرحلة الإعدادية', g('إعدادي'))+
+    acc('المرحلة الثانوية', g('ثانوي'))+
+    acc('مواد الصف الأول الإعدادي', s)+
+    '<a class="card" href="#/bank/prep1" style="display:block;text-align:center"><div style="font-size:18px;font-weight:900">بنك الأسئلة</div>'+
     '<div class="note" style="margin-top:4px">اختيار من متعدد · صح وغلط · مقالي — '+ar(allQ('prep1').length)+' سؤالًا على منهج الصف الأول الإعدادي</div></a>'+
     '</main>'+SIG);
 }

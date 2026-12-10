@@ -109,6 +109,74 @@ li{font-size:18px;line-height:1.85;margin-bottom:6px}
 @media(min-width:900px){.mmp{display:none}.mm-page{display:block;position:relative;width:100%;max-width:1400px;left:auto;margin:0 auto}}
 @media(max-width:430px){.mmp-core{font-size:16.5px;padding:12px 16px}.mmp-b{font-size:15px;line-height:1.9}}
 @media print{@page{size:A4 landscape;margin:6mm}.mmp{display:none!important}.mm-page{display:block!important}.mm-page svg{width:100%}.mm-tools,.top,.nav,.bar,.btn,.sig{display:none!important}body{background:#fff}}
+/* ============ تخطيط الشاشات العريضة (ديسكتوب) ============ */
+@media (min-width:1024px){
+  .wrap{max-width:1200px;padding:0 26px 40px}
+  .wrap.wide{max-width:min(96vw,1400px)}
+
+  /* الهيدر: الصورة على اليمين والنص جانبها */
+  .wrap>header.app{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av nm" "av sb";
+    gap:6px 34px;min-height:0;padding:34px 52px;align-items:center;justify-items:start;text-align:right;
+    border-radius:0 0 30px 30px}
+  .wrap>header.app .avatar-box,.wrap>header.app .avatar{grid-area:av;width:172px;height:172px;margin:0}
+  .wrap>header.app .avatar{font-size:44px}
+  .wrap>header.app .brand-name{grid-area:nm;font-size:42px;align-self:end;letter-spacing:-.5px}
+  .wrap>header.app .brand-sub{grid-area:sb;font-size:21px;align-self:start;margin-top:2px;line-height:1.7}
+
+  /* شريط التنقل */
+  .wrap>.nav{justify-content:center;gap:14px;padding:12px 20px;border-radius:0 0 20px 20px;
+    box-shadow:0 6px 18px rgba(20,40,20,.05)}
+  .wrap>.nav a{flex:0 0 auto;font-size:15px;padding:9px 28px}
+
+  /* شريط العنوان الداخلي */
+  .wrap>.top{padding:16px 26px}
+  .wrap>.top .tt{font-size:18px}
+
+  main{padding:22px 0 4px}
+
+  /* ===== الرئيسية ===== */
+  .wrap:has(>header.app)>main{display:block}
+  .wrap:has(>header.app) .acc{margin:0 0 14px}
+  .wrap:has(>header.app) .acc>summary{font-size:21px;padding:20px 24px}
+  .wrap:has(>header.app) .acc-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:2px 16px 16px}
+  .wrap:has(>header.app) .acc-b>.grade,.wrap:has(>header.app) .acc-b>.subj{margin:0}
+  .wrap:has(>header.app) .acc-b>.grade{height:auto}
+  .wrap:has(>header.app) main>.card{margin-top:0}
+
+  /* ===== صفحة الصف: المواد في شبكة ===== */
+  .wrap:has(>main>.subj)>main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+  .wrap:has(>main>.subj)>main>.sec-title{grid-column:1/-1}
+  .wrap:has(>main>.subj)>main>.subj{margin:0}
+
+  /* ===== صفحة المادة: قائمة الدروس + أزرار جانبية ===== */
+  .wrap:has(.lesson)>main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+  .wrap:has(.lesson)>main>.card{grid-column:1;grid-row:1/span 99;margin:0;padding:22px 26px}
+  .wrap:has(.lesson)>main>.btn{grid-column:2;margin-top:0}
+
+  /* ===== صفحة الدرس: نص + عمود جانبي ===== */
+  .wrap:has(>main>.prose)>main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+  .wrap:has(>main>.prose)>main>.card{grid-column:1;grid-row:1/span 99;margin:0;padding:28px 34px}
+  .wrap:has(>main>.prose)>main>.kh{grid-column:2;margin:0}
+  .wrap:has(>main>.prose)>main>.btn{grid-column:2;margin-top:0}
+  .wrap:has(>main>.prose) .prose p{font-size:20px;line-height:2.1;max-width:76ch}
+  .wrap:has(>main>.prose) .prose h3{font-size:21px;margin-top:24px}
+
+  /* ===== الشيت: عمودان ===== */
+  .wrap:has(>main>.card .practice)>main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  .wrap:has(>main>.card .practice)>main>.card{margin:0;padding:22px 26px}
+
+  /* ===== بنك الأسئلة: شبكة كروت ===== */
+  .wrap:has(>main>.q)>main{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px;align-items:start}
+  .wrap:has(>main>.q)>main>.chips,.wrap:has(>main>.q)>main>.note{grid-column:1/-1}
+  .wrap:has(>main>.q)>main>.q{margin:0}
+  .chips{flex-wrap:wrap;overflow:visible}
+
+  /* ===== صفحات بكارت واحد (الكتب، نتيجة الاختبار، رسالة فارغة) ===== */
+  .wrap:has(>main>.card:only-child)>main>.card{max-width:780px;margin:0 auto;padding:26px 32px}
+
+  /* التوقيع */
+  .wrap>.sig{max-width:780px;margin:8px auto 0}
+}
 </style>
 </head>
 <body>
@@ -227,7 +295,7 @@ function bankPage(gid,sid){
   const cards = shown.map(q=>{
     let opts='';
     if(q.t!=='essay'){
-      opts='<div style="margin-top:6px">'+q.o.map((o,i)=>'<div class="opt'+(i===q.a?' correct':'')+'" style="cursor:default">'+
+      opts='<div style="margin-top:6px">'+(q.o||[]).map((o,i)=>'<div class="opt'+(i===q.a?' correct':'')+'" style="cursor:default">'+
         (q.t==='tf'?o:['أ','ب','ج','د'][i]+') '+o)+'</div>').join('')+'</div>';
     } else {
       opts='<p class="note">إجابة مقالية — يصححها الشيخ ويحدد درجتها.</p>';
@@ -257,7 +325,7 @@ function booksPage(){
 const state = {quiz:null, bankFilter:'all'};
 function startQuiz(list,title,back){
   state.quiz={list:list,i:0,picked:null,score:0,auto:0,essays:0,done:false,title:title,back:back};
-  list.forEach(q=>{ if(q.t==='essay') state.quiz.essays++; else state.quiz.auto++; });
+  list.forEach(q=>{ if(q.t==='essay'||!q.o||!q.o.length) state.quiz.essays++; else state.quiz.auto++; });
 }
 function quizView(){
   const q=state.quiz; if(!q) return home();
@@ -274,13 +342,13 @@ function quizView(){
   const cur=q.list[q.i];
   const pct = Math.round((q.i+1)/q.list.length*100);
   let inner='';
-  if(cur.t==='essay'){
+  if(cur.t==='essay'||!cur.o||!cur.o.length){
     inner='<p class="qtext">'+cur.q+'</p><textarea id="essay" placeholder="اكتب إجابتك هنا…"></textarea>'+
       '<button class="btn" id="nextq">تسليم والانتقال</button>'+
       '<p class="note">الإجابة المقالية تروح لقائمة تصحيح الشيخ، ويحدد هو درجتها.</p>';
   } else {
     const letters = cur.t==='tf'?['صح','خطأ']:['أ','ب','ج','د'];
-    inner='<p class="qtext">'+cur.q+'</p>'+cur.o.map((o,i)=>{
+    inner='<p class="qtext">'+cur.q+'</p>'+(cur.o||[]).map((o,i)=>{
       let cls='opt';
       if(q.picked!==null){ if(i===cur.a) cls+=' correct'; else if(i===q.picked) cls+=' wrong'; }
       return '<button class="'+cls+'" data-i="'+i+'">'+(cur.t==='tf'?o:letters[i]+') '+o)+'</button>';
@@ -567,7 +635,7 @@ function bindQuiz(){
   });
   const nx=document.getElementById('nextq');
   if(nx) nx.onclick=()=>{
-    if(cur.t==='essay'){ const t=document.getElementById('essay'); q.essayText=(t?t.value:''); }
+    if(cur.t==='essay'||!cur.o||!cur.o.length){ const t=document.getElementById('essay'); q.essayText=(t?t.value:''); }
     q.i++; q.picked=null;
     if(q.i>=q.list.length) q.done=true;
     render();

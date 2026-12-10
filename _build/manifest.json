@@ -54,7 +54,7 @@
    "name": "الحديث",
    "icon": "٣",
    "file": "prep1-hadeeth.json",
-   "on": false
+   "on": true
   },
   {
    "id": "seerah",

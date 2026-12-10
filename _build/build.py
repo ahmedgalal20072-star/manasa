@@ -55,7 +55,8 @@ for sub in subs:
     for L in sub['lessons']:
         L['summary']=fmt_lists(L.get('summary',''))
         for sec in L.get('sections',[]):
-            sec['p']=fmt_lists(sec.get('p',''), keep_lead=bool(sec.get('keep_lead')))
+            if not sec.get('raw'):
+                sec['p']=fmt_lists(sec.get('p',''), keep_lead=bool(sec.get('keep_lead')))
         for q in L.get('questions',[]):
             q['q']=fmt_lists(q.get('q',''))
             if isinstance(q.get('o'),list): q['o']=[fmt_lists(x) for x in q['o']]

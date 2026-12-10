@@ -18,7 +18,7 @@ h1,h2,h3{font-weight:900;line-height:1.35;margin:0}
 b,strong{font-weight:900}
 header.app{background:var(--brand);color:#fff;min-height:385px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 26px}
 header.app.blue{background:#1d4e89}
-.avatar{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);object-fit:cover;background:#fff;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--brand)}
+.avatar{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);object-fit:cover;background:#fff;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--brand)}.avatar-box{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);background:var(--brand);overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:14px;flex:0 0 auto}.avatar-box img{width:100%;height:100%;object-fit:cover;display:block;transform:translateY(10px) scale(1.10);transform-origin:center center}
 .brand-name{font-size:clamp(23px,7.4vw,38px);font-weight:900;line-height:1.3;letter-spacing:-.2px;white-space:nowrap}
 .brand-sub{font-size:21px;font-weight:700;line-height:1.55;opacity:.95;margin-top:8px;max-width:100%}
 .nav{display:flex;gap:6px;padding:12px 10px;background:#fff;border-bottom:1px solid var(--line)}
@@ -133,7 +133,7 @@ function allQ(gid){const o=[];D.subjects.filter(s=>!gid||s.g===gid).forEach(s=>s
 function gradeName(id){const g=D.grades.find(x=>x.id===id);return g?g.name:'';}
 function headerHTML(){
   return '<header class="app '+BRAND_CLASS+'">' +
-    (PHOTO ? '<img class="avatar" src="'+PHOTO+'" alt="صورة الشيخ">' : '<div class="avatar">أ ج</div>') +
+    (PHOTO ? '<span class="avatar-box"><img src="'+PHOTO+'" alt="صورة الشيخ"></span>' : '<div class="avatar">أ ج</div>') +
     '<div class="brand-name">منصة العلوم الشرعية</div>' +
     '<div class="brand-sub">أحمد جلال عبد المنعم<br>معلم أول العلوم الشرعية<br>بالأزهر الشريف</div>' +
     '</header>';

@@ -70,7 +70,7 @@
    "name": "الفقه الحنفي",
    "icon": "٥",
    "file": "prep1-fiqh.json",
-   "on": false
+   "on": true
   },
   {
    "id": "namazeg",

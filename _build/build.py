@@ -14,6 +14,16 @@ for s in man['subjects']:
         for g in grades:
             if g['id']==s['g']: g['on']=True
     subs.append({'id':s['id'],'name':s['name'],'icon':s['icon'],'g':s['g'],'lessons':lessons})
+# قاعدة أحمد: التعريفات تتفصل أسطر — «لغةً» في سطر، و«اصطلاحًا/شرعًا» في سطر
+DEF=re.compile(r'([.؛])\s*(وفي الاصطلاح|واصطلاحًا|واصطلاحا|واصطلاحاً|وفي الشرع|وشرعًا|وشرعا|وشرعاً|وفي اللغة|ولغةً|ولغة)\s*:')
+def split_defs(t):
+    if not isinstance(t,str): return t
+    return DEF.sub(lambda m: m.group(1)+'<br>'+m.group(2)+':', t)
+for sub in subs:
+    for L in sub['lessons']:
+        L['summary']=split_defs(L.get('summary',''))
+        for sec in L.get('sections',[]):
+            sec['p']=split_defs(sec.get('p',''))
 data={'grades':grades,'subjects':subs}
 blob=json.dumps(data,ensure_ascii=False,separators=(',',':'))
 src=open(SHELL,encoding='utf-8').read()

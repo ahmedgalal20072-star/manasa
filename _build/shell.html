@@ -14,7 +14,7 @@ html,body{margin:0;padding:0}
 body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-weight:700;font-size:19px;line-height:1.75;background:var(--bg);color:var(--ink)}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-weight:900;line-height:1.35;margin:0}
-.wrap{max-width:560px;margin:0 auto;padding-bottom:8px}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:8px}.wrap.wide{max-width:min(96vw,1440px)}
 header.app{background:var(--brand);color:#fff;min-height:385px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 26px}
 header.app.blue{background:#1d4e89}
 .avatar{width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);object-fit:cover;background:#fff;margin-bottom:14px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--brand)}
@@ -102,10 +102,10 @@ li{font-size:18px;line-height:1.85;margin-bottom:6px}
 .mmp .ayah{background:rgba(255,255,255,.94);color:#123;font-size:1.12em;line-height:2.1;padding:8px 12px;margin:6px 0;border-right-width:4px}
 /* الخريطة المطبوعة: صفحة واحدة A4 عرضي */
 .mm-page{display:none}
-.mm-page.on{display:block;position:relative;width:min(96vw,1400px);left:50%;margin-left:-700px}
-.mm-page svg{display:block;width:100%;height:auto;background:#07200F;border-radius:18px}
+.mm-page.on{display:block;position:relative;width:100%;max-width:1400px;left:auto;margin:0 auto}
+.mm-page svg{display:block;width:100%;height:auto;max-width:100%;background:#07200F;border-radius:18px}
 .mm-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
-@media(min-width:900px){.mmp{display:none}.mm-page{display:block;position:relative;width:min(96vw,1400px);left:50%;margin-left:calc(min(96vw,1400px) / -2)}}
+@media(min-width:900px){.mmp{display:none}.mm-page{display:block;position:relative;width:100%;max-width:1400px;left:auto;margin:0 auto}}
 @media(max-width:430px){.mmp-core{font-size:16.5px;padding:12px 16px}.mmp-b{font-size:15px;line-height:1.9}}
 @media print{@page{size:A4 landscape;margin:6mm}.mmp{display:none!important}.mm-page{display:block!important}.mm-page svg{width:100%}.mm-tools,.top,.nav,.bar,.btn,.sig{display:none!important}body{background:#fff}}
 </style>
@@ -147,7 +147,7 @@ function navHTML(){
 function topHTML(title,back){
   return '<div class="top"><a class="back" href="'+back+'">›</a><div class="tt">'+title+'</div></div>';
 }
-function page(inner){return '<div class="wrap">'+inner+'</div>';}
+function page(inner,wide){return '<div class="wrap'+(wide?' wide':'')+'">'+inner+'</div>';}
 
 /* ---------------- الرئيسية */
 function home(){
@@ -419,7 +419,7 @@ function mmRadial(l){
 function mmPage(l){
   return '<div class="mm-page" id="mmPage">'+mmRadial(l)+'</div>'+
     '<div class="mm-tools"><a class="btn ghost" href="#/mindmap/png" onclick="return mmDownload()">تنزيل الخريطة صورة</a>'+
-    '<a class="btn ghost" href="javascript:window.print()">طباعة</a></div>';
+    '<a class="btn ghost" href="#/mindmap/full" onclick="return mmFull()">فتح بالحجم الكامل</a><a class="btn ghost" href="javascript:window.print()">طباعة</a></div>';
 }
 function mmFontCss(){
   var css='';
@@ -468,6 +468,20 @@ function mmDownload(){
   }catch(e){ alert('تعذر التنزيل'); }
   return false;
 }
+function mmFull(){
+  try{
+    var svg=document.querySelector('#mmPage svg');
+    var clone=svg.cloneNode(true);
+    var vb=(svg.getAttribute('viewBox')||'0 0 1754 1240').split(/\s+/).map(Number);
+    clone.setAttribute('width',vb[2]); clone.setAttribute('height',vb[3]);
+    var css=mmFontCss();
+    if(css){ var st=document.createElementNS('http://www.w3.org/2000/svg','style'); st.textContent=css; clone.insertBefore(st,clone.firstChild); }
+    var str=new XMLSerializer().serializeToString(clone);
+    var u=URL.createObjectURL(new Blob([str],{type:'image/svg+xml;charset=utf-8'}));
+    var w=window.open(u,'_blank'); if(!w) location.href=u;
+  }catch(e){ alert('تعذر الفتح'); }
+  return false;
+}
 function l_title_slug(){
   try{ var s=subj(state.sid), l=les(state.sid,state.lid); return l?(state.sid+'-'+state.lid):''; }catch(e){ return ''; }
 }
@@ -478,7 +492,7 @@ function mindMapPage(gid,sid,lid){
   return page(topHTML('خريطة: '+l.title,'#/lesson/'+gid+'/'+sid+'/'+lid)+'<main>'+
     mmMobile(l)+mmPage(l)+
     '<a class="btn ghost" href="#/lesson/'+gid+'/'+sid+'/'+lid+'">رجوع إلى الدرس</a>'+
-    '</main>'+SIG);
+    '</main>'+SIG,true);
 }
 
 function render(){

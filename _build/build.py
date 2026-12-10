@@ -23,7 +23,7 @@ def split_defs(t):
 # البنود القصيرة في سطر واحد، الطويلة كل بند في سطر، ومن غير مقدمة قبل البنود.
 NB='\u00a0'
 MARK=re.compile(r'(^|[\s>])([\u0660-\u0669]{1,2})\s*[-\u2013)]\s*')
-def fmt_lists(t):
+def fmt_lists(t,keep_lead=False):
     if not isinstance(t,str) or not t: return t
     spans=[]
     def keep(m):
@@ -41,7 +41,7 @@ def fmt_lists(t):
     pieces=[n+'-'+NB+b for n,b in items]
     short = all(len(b)<=40 for _,b in items)
     body=(' ' if short else '<br>').join(pieces)
-    out=body if (not prefix or prefix.endswith(':')) else prefix+' '+body
+    out=body if (not prefix or (prefix.endswith(':') and not keep_lead)) else prefix+' '+body
     def back(m):
         return spans[int(m.group(1))]
     return re.sub(r'\x00(\d+)\x00',back,out)
@@ -52,7 +52,13 @@ def deep_lists(o):
     return o
 
 for sub in subs:
-    sub['lessons']=[deep_lists(L) for L in sub['lessons']]
+    for L in sub['lessons']:
+        L['summary']=fmt_lists(L.get('summary',''))
+        for sec in L.get('sections',[]):
+            sec['p']=fmt_lists(sec.get('p',''), keep_lead=bool(sec.get('keep_lead')))
+        for q in L.get('questions',[]):
+            q['q']=fmt_lists(q.get('q',''))
+            if isinstance(q.get('o'),list): q['o']=[fmt_lists(x) for x in q['o']]
 for sub in subs:
     for L in sub['lessons']:
         L['summary']=split_defs(L.get('summary',''))

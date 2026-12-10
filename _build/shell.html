@@ -389,10 +389,12 @@ function mmRadial(l){
         ty+=L.fs*1.72;
       });
       const ay=y+h/2, ax=(side==='r')?bx:bx+BOXW;
-      const ex=(side==='r')?CX+R+12:CX-R-12;
-      const mx=(ax+ex)/2;
-      p.push('<path d="M'+ax+' '+ay+' C'+mx+' '+ay+' '+mx+' '+CY+' '+ex+' '+CY+'" fill="none" stroke="'+c+'" stroke-opacity=".7" stroke-width="2.6"/>');
-      p.push('<circle cx="'+ax+'" cy="'+ay+'" r="5.5" fill="'+c+'"/>');
+      const th=Math.atan2(ay-CY, ax-CX);
+      const ex=CX+R*Math.cos(th), ey=CY+R*Math.sin(th);
+      const dx=ax-ex, dy=ay-ey;
+      p.push('<path d="M'+ex+' '+ey+' C'+(ex+dx*0.45)+' '+(ey+dy*0.12)+' '+(ax-dx*0.45)+' '+(ay-dy*0.12)+' '+ax+' '+ay+'" fill="none" stroke="'+c+'" stroke-opacity=".9" stroke-width="3.2" stroke-linecap="round"/>');
+      p.push('<circle cx="'+ex+'" cy="'+ey+'" r="5.5" fill="'+c+'"/>');
+      p.push('<circle cx="'+ax+'" cy="'+ay+'" r="6.5" fill="'+c+'"/>');
       p.push('</g>');
       y+=h+16;
     });

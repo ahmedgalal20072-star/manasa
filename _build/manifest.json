@@ -62,7 +62,7 @@
    "name": "السيرة النبوية",
    "icon": "٤",
    "file": "prep1-seerah.json",
-   "on": false
+   "on": true
   },
   {
    "id": "fiqh",

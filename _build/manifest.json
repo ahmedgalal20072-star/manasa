@@ -1,0 +1,17 @@
+{
+ "grades": [
+  {"id":"prep1","name":"الصف الأول الإعدادي","stage":"إعدادي"},
+  {"id":"prep2","name":"الصف الثاني الإعدادي","stage":"إعدادي"},
+  {"id":"prep3","name":"الصف الثالث الإعدادي","stage":"إعدادي"},
+  {"id":"sec1","name":"الصف الأول الثانوي","stage":"ثانوي"},
+  {"id":"sec2","name":"الصف الثاني الثانوي","stage":"ثانوي"},
+  {"id":"sec3","name":"الصف الثالث الثانوي","stage":"ثانوي"}
+ ],
+ "subjects": [
+  {"id":"aqeedah","g":"prep1","name":"التوحيد","icon":"١","file":"prep1-aqeedah.json","on":true},
+  {"id":"tafseer","g":"prep1","name":"التفسير","icon":"٢","file":"prep1-tafseer.json","on":false},
+  {"id":"hadeeth","g":"prep1","name":"الحديث","icon":"٣","file":"prep1-hadeeth.json","on":false},
+  {"id":"seerah","g":"prep1","name":"السيرة النبوية","icon":"٤","file":"prep1-seerah.json","on":false},
+  {"id":"fiqh","g":"prep1","name":"الفقه الحنفي","icon":"٥","file":"prep1-fiqh.json","on":false}
+ ]
+}

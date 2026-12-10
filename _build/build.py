@@ -19,6 +19,40 @@ DEF=re.compile(r'([.؛])\s*(وفي الاصطلاح|واصطلاحًا|واصط�
 def split_defs(t):
     if not isinstance(t,str): return t
     return DEF.sub(lambda m: m.group(1)+'<br>'+m.group(2)+':', t)
+# قاعدة أحمد (١٠ ديسمبر): القوائم المرقّمة — الرقم ملزوق بنصه (مسافة غير قابلة للكسر)،
+# البنود القصيرة في سطر واحد، الطويلة كل بند في سطر، ومن غير مقدمة قبل البنود.
+NB='\u00a0'
+MARK=re.compile(r'(^|[\s>])([\u0660-\u0669]{1,2})\s*[-\u2013)]\s*')
+def fmt_lists(t):
+    if not isinstance(t,str) or not t: return t
+    spans=[]
+    def keep(m):
+        spans.append(m.group(0)); return '\x00%d\x00'%(len(spans)-1)
+    masked=re.sub(r'<span class="ayah">.*?</span>',keep,t,flags=re.S)
+    ms=list(MARK.finditer(masked))
+    if len(ms)<2: return t
+    items=[]
+    for i,m in enumerate(ms):
+        end=ms[i+1].start() if i+1<len(ms) else len(masked)
+        items.append((m.group(2), masked[m.end():end].strip()))
+    if any((not b) or (not re.search(r'[\u0600-\u06FF]',b)) for _,b in items): return t
+    if any(len(b)>400 for _,b in items): return t
+    prefix=masked[:ms[0].start(1)].strip()
+    pieces=[n+'-'+NB+b for n,b in items]
+    short = all(len(b)<=40 for _,b in items)
+    body=(' ' if short else '<br>').join(pieces)
+    out=body if (not prefix or prefix.endswith(':')) else prefix+' '+body
+    def back(m):
+        return spans[int(m.group(1))]
+    return re.sub(r'\x00(\d+)\x00',back,out)
+def deep_lists(o):
+    if isinstance(o,str): return fmt_lists(o)
+    if isinstance(o,list): return [deep_lists(x) for x in o]
+    if isinstance(o,dict): return {k:deep_lists(v) for k,v in o.items()}
+    return o
+
+for sub in subs:
+    sub['lessons']=[deep_lists(L) for L in sub['lessons']]
 for sub in subs:
     for L in sub['lessons']:
         L['summary']=split_defs(L.get('summary',''))

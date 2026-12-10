@@ -71,6 +71,14 @@
    "icon": "٥",
    "file": "prep1-fiqh.json",
    "on": false
+  },
+  {
+   "id": "namazeg",
+   "g": "prep1",
+   "name": "نماذج الامتحانات الاسترشادية",
+   "icon": "٦",
+   "file": "prep1-namazeg.json",
+   "on": true
   }
  ]
 }

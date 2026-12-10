@@ -348,63 +348,67 @@ function mmMobile(l){
 }
 /* ---- نسخة الصفحة الواحدة: دايرة في النص ومربعات يمين وشمال ---- */
 function mmRadial(l){
-  const W=1754,H=1240,CX=W/2,CY=H/2,R=118;
+  const W=1754,H=1240,CX=W/2,CY=H/2,R=128;
   const secs=mmSections(l);
-  const BOXW=620, GAPX=150, PAD=18;
-  const left=[],right=[];
-  secs.forEach((s,i)=>{ (i%2? right:left).push(s); });
-  let fs=15.5, lines={}, heights={}, colH=[0,0];
-  const measure=(size)=>{ lines={}; heights={}; colH=[0,0];
-    [left,right].forEach((col,ci)=>{
-      col.forEach(s=>{
-        const inner=(BOXW-2*PAD)*0.88;
-        const hM=mmMeasurer(size+2.5,900), bM=mmMeasurer(size,400);
-        const hl=mmWrap(s.h, hM, inner);
-        const bl=mmWrap(mmPlain(s.p), bM, inner);
-        const key=s.h;
-        lines[key]=[hl,bl];
-        const hh=hl.length*(size+10)+bl.length*(size*1.70)+22;
-        heights[key]=hh; colH[ci]+=hh+14;
-      });
-    });
-  };
-  measure(fs);
-  while(Math.max(colH[0],colH[1])>H-90 && fs>9){ fs-=0.5; measure(fs); }
-  while(Math.max(colH[0],colH[1])<H-220 && fs<20){ fs+=0.5; measure(fs); }
+  const BOXW=680, GAPX=132, PAD=20;
   const pal=['#4AE87D','#5EEAD4','#FFD166','#9BE15D','#7FD1FF','#FFA07A','#C6A8FF','#F48FB1'];
+  function compute(fs){
+    const inner=(BOXW-2*PAD)*0.9;
+    const rows=secs.map(function(s,idx){
+      const hM=mmMeasurer(fs+2.5,900), bM=mmMeasurer(fs,400);
+      return {s:s, idx:idx, hl:mmWrap(s.h,hM,inner), bl:mmWrap(mmPlain(s.p),bM,inner)};
+    });
+    rows.forEach(function(r){ r.h=r.hl.length*(fs+11)+r.bl.length*(fs*1.72)+26; });
+    const order=rows.map(function(r,i){return i;}).sort(function(a,b){return rows[b].h-rows[a].h;});
+    const rset={}; order.slice(0,3).forEach(function(i){ rset[i]=1; });
+    const right=rows.filter(function(r,i){ return rset[i]; });
+    const left=rows.filter(function(r,i){ return !rset[i]; });
+    const sum=function(a){ return a.reduce(function(t,r){return t+r.h+16;},0)-16; };
+    return {fs:fs,right:right,left:left,ch:Math.max(sum(right),sum(left)),sr:sum(right),sl:sum(left)};
+  }
+  let fs=21, L=compute(fs);
+  while(L.ch>H-110 && fs>9){ fs-=0.5; L=compute(fs); }
   const p=[];
   p.push('<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#07200F"/>');
   p.push('<rect x="10" y="10" width="'+(W-20)+'" height="'+(H-20)+'" rx="22" fill="none" stroke="rgba(120,255,170,.35)" stroke-width="3"/>');
-  const place=(col,side)=>{
-    const total=col.reduce((a,s)=>a+heights[s.h]+14,0)-14;
+  const place=function(col,side){
+    const total=col.reduce(function(t,r){return t+r.h+16;},0)-16;
     let y=(H-total)/2;
     const x = side==='r' ? (CX+GAPX) : (CX-GAPX-BOXW);
-    col.forEach((s,idx)=>{
-      const h=heights[s.h], col2=pal[(side==='r'?idx*2:(idx*2+1))%pal.length];
-      const [hl,bl]=lines[s.h];
-      const bx = side==='r'? x : x;
-      p.push('<g><rect x="'+bx+'" y="'+y+'" width="'+BOXW+'" height="'+h+'" rx="16" fill="rgba(255,255,255,.055)" stroke="'+col2+'" stroke-width="2"/>');
-      let ty=y+PAD+fs+2;
-      hl.forEach(ln=>{ p.push('<text x="'+(bx+BOXW-PAD)+'" y="'+ty+'" text-anchor="start" direction="rtl" font-family="Cairo,sans-serif" font-size="'+(fs+2.5)+'" font-weight="900" fill="'+col2+'">'+esc(ln)+'</text>'); ty+=fs+10; });
-      ty+=4;
-      bl.forEach(ln=>{ p.push('<text x="'+(bx+BOXW-PAD)+'" y="'+ty+'" text-anchor="start" direction="rtl" font-family="Cairo,sans-serif" font-size="'+fs+'" fill="#EAFBEF">'+esc(ln)+'</text>'); ty+=fs*1.70; });
-      const ay=y+h/2, ax = side==='r' ? bx : bx+BOXW;
-      const ex = side==='r' ? CX+R+10 : CX-R-10;
-      const mx = (ax+ex)/2;
-      p.push('<path d="M'+ax+' '+ay+' C'+mx+' '+ay+' '+mx+' '+CY+' '+ex+' '+CY+'" fill="none" stroke="'+col2+'" stroke-opacity=".7" stroke-width="2.5"/>');
-      p.push('<circle cx="'+ax+'" cy="'+ay+'" r="5" fill="'+col2+'"/>');
+    col.forEach(function(r){
+      const c=pal[r.idx%pal.length], h=r.h, bx=x;
+      p.push('<g><rect x="'+bx+'" y="'+y+'" width="'+BOXW+'" height="'+h+'" rx="18" fill="rgba(255,255,255,.055)" stroke="'+c+'" stroke-width="2.2"/>');
+      let ty=y+PAD+L.fs+3;
+      r.hl.forEach(function(ln){
+        p.push('<text x="'+(bx+BOXW-PAD)+'" y="'+ty+'" text-anchor="start" direction="rtl" font-family="Cairo,sans-serif" font-size="'+(L.fs+2.5)+'" font-weight="900" fill="'+c+'">'+esc(ln)+'</text>');
+        ty+=L.fs+11;
+      });
+      ty+=5;
+      r.bl.forEach(function(ln){
+        p.push('<text x="'+(bx+BOXW-PAD)+'" y="'+ty+'" text-anchor="start" direction="rtl" font-family="Cairo,sans-serif" font-size="'+L.fs+'" fill="#EAFBEF">'+esc(ln)+'</text>');
+        ty+=L.fs*1.72;
+      });
+      const ay=y+h/2, ax=(side==='r')?bx:bx+BOXW;
+      const ex=(side==='r')?CX+R+12:CX-R-12;
+      const mx=(ax+ex)/2;
+      p.push('<path d="M'+ax+' '+ay+' C'+mx+' '+ay+' '+mx+' '+CY+' '+ex+' '+CY+'" fill="none" stroke="'+c+'" stroke-opacity=".7" stroke-width="2.6"/>');
+      p.push('<circle cx="'+ax+'" cy="'+ay+'" r="5.5" fill="'+c+'"/>');
       p.push('</g>');
-      y+=h+14;
+      y+=h+16;
     });
   };
-  place(left,'r'); place(right,'l');
-  p.push('<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="#0C3A1C" stroke="rgba(160,255,190,.75)" stroke-width="4"/>');
-  const tM=mmMeasurer(21,900);
-  const tl=mmWrap(l.title,tM,2*R-34);
-  let ty=CY-((tl.length-1)*27)/2+7;
-  tl.forEach(ln=>{ p.push('<text x="'+CX+'" y="'+ty+'" text-anchor="middle" direction="rtl" font-family="Cairo,sans-serif" font-size="21" font-weight="900" fill="#EAFFEF">'+esc(ln)+'</text>'); ty+=27; });
+  place(L.right,'r'); place(L.left,'l');
+  p.push('<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="#0C3A1C" stroke="rgba(160,255,190,.8)" stroke-width="4.5"/>');
+  const tM=mmMeasurer(22,900);
+  const tl=mmWrap(l.title,tM,2*R-40);
+  let ty=CY-((tl.length-1)*28)/2+8;
+  tl.forEach(function(ln){
+    p.push('<text x="'+CX+'" y="'+ty+'" text-anchor="middle" direction="rtl" font-family="Cairo,sans-serif" font-size="22" font-weight="900" fill="#EAFFEF">'+esc(ln)+'</text>');
+    ty+=28;
+  });
   return '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+p.join('')+'</svg>';
 }
+
 function mmPage(l){
   return '<div class="mm-page" id="mmPage">'+mmRadial(l)+'</div>'+
     '<div class="mm-tools"><a class="btn ghost" href="#/mindmap/png" onclick="return mmDownload()">تنزيل الخريطة صورة</a>'+

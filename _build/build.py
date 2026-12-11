@@ -1,7 +1,7 @@
 import json,re,os,sys
 B=os.path.dirname(os.path.abspath(__file__))
 man=json.load(open(os.path.join(B,'manifest.json'),encoding='utf-8'))
-SHELL='/downloads/build/shell.html'
+SHELL=os.path.join(B,'shell.html')
 OUT='/downloads/gh-site/v2/index.html'
 grades=[{'id':g['id'],'name':g['name'],'stage':g['stage'],'on':False} for g in man['grades']]
 subs=[]

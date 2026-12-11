@@ -215,10 +215,10 @@ const SIG = '<div class="sig"><div class="line"></div>' +
   '<div class="rl">معلم أول العلوم الشرعية بالأزهر الشريف</div></div>';
 const app = document.getElementById('app');
 function ar(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
-function subj(id){return D.subjects.find(s=>s.id===id);}
-function les(sid,lid){const s=subj(sid);return s?s.lessons.find(l=>l.id===lid):null;}
+function subj(id,gid){return D.subjects.find(s=>s.id===id&&(!gid||s.g===gid))||D.subjects.find(s=>s.id===id);}
+function les(sid,lid,gid){const s=subj(sid,gid);return s?s.lessons.find(l=>l.id===lid):null;}
 function allQ(gid){const o=[];D.subjects.filter(s=>!gid||s.g===gid).forEach(s=>s.lessons.forEach(l=>l.questions.forEach(q=>o.push(Object.assign({},q,{sid:s.id,lid:l.id})))));
-  o.forEach((q,i)=>q.key=i);return o;}
+  o.forEach((q,i)=>{q.key=i;q.gid=gid||(D.subjects.find(s=>s.id===q.sid)||{}).g;});return o;}
 function gradeName(id){const g=D.grades.find(x=>x.id===id);return g?g.name:'';}
 function headerHTML(){
   return '<header class="app '+BRAND_CLASS+'">' +
@@ -279,10 +279,10 @@ function gradePage(gid){
 
 /* ---------------- المادة */
 function subjectPage(gid,sid){
-  const s=subj(sid); if(!s) return home();
+  const s=subj(sid,gid); if(!s) return home();
   let ls=s.lessons.map((l,i)=>'<a class="lesson" href="#/lesson/'+gid+'/'+sid+'/'+l.id+'">'+
     '<div class="num">'+ar(i+1)+'</div><div class="t">'+l.title+'</div><div class="go">شرح ›</div></a>').join('');
-  const kids=D.subjects.filter(x=>x.parent===sid).map(x=>'<a class="subj" href="#/subject/'+gid+'/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
+  const kids=D.subjects.filter(x=>x.parent===sid&&x.g===gid).map(x=>'<a class="subj" href="#/subject/'+gid+'/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
     '<div><div class="nm">'+x.name+'</div><div class="mt">'+ar(x.lessons.length)+' دروس · '+ar(x.lessons.reduce((a,l)=>a+l.questions.length,0))+' سؤال</div></div></a>').join('');
   return page(topHTML(s.name,'#/grade/'+gid)+'<main>'+objCard(s,'أهداف الوحدة')+
     (kids?'<div class="card">'+kids+'</div>':'')+'<div class="card">'+ls+'</div>'+
@@ -292,7 +292,7 @@ function subjectPage(gid,sid){
 
 /* ---------------- الدرس */
 function lessonPage(gid,sid,lid){
-  const s=subj(sid), l=les(sid,lid); if(!s||!l) return home();
+  const s=subj(sid,gid), l=les(sid,lid,gid); if(!s||!l) return home();
   let body=l.sections.map(x=>'<h3>'+x.h+'</h3><p>'+x.p+'</p>').join('');
   return page(topHTML(l.title,'#/subject/'+gid+'/'+sid)+'<main>'+
     objCard(l,'أهداف الدرس')+
@@ -306,7 +306,7 @@ function lessonPage(gid,sid,lid){
 
 /* ---------------- الشيت */
 function sheetPage(gid,sid,lid){
-  const s=subj(sid), l=les(sid,lid); if(!s||!l) return home();
+  const s=subj(sid,gid), l=les(sid,lid,gid); if(!s||!l) return home();
   const pts=l.sections.map(x=>'<li><b>'+x.h+':</b> '+x.p+'</li>').join('');
   const pr=l.questions.map((q,i)=>'<li>'+q.q+(q.t==='essay'?' <span class="badge">مقالي</span>':'')+'</li>').join('');
   return page(topHTML('شيت: '+l.title,'#/lesson/'+gid+'/'+sid+'/'+lid)+'<main>'+
@@ -319,7 +319,7 @@ function sheetPage(gid,sid,lid){
 
 /* ---------------- بنك الأسئلة */
 function bankPage(gid,sid){
-  const s = sid?subj(sid):null;
+  const s = sid?subj(sid,gid):null;
   const qs = allQ(gid).filter(q=>!sid || q.sid===sid);
   const f = state.bankFilter;
   const shown = qs.filter(q=>f==='all'||q.t===f);
@@ -339,7 +339,7 @@ function bankPage(gid,sid){
           '<div class="ansbox hide"><div class="lbl">الإجابة من الكتاب</div>'+q.ans+'</div></div>'):'');
     }
     return '<div class="q"><div style="margin-bottom:6px"><span class="badge">'+label[q.t]+'</span> '+
-      '<span class="badge" style="background:#F3F4F6;color:#5A6B7B">'+subj(q.sid).name+' · '+les(q.sid,q.lid).title+'</span></div>'+
+      '<span class="badge" style="background:#F3F4F6;color:#5A6B7B">'+subj(q.sid,q.gid).name+' · '+les(q.sid,q.lid,q.gid).title+'</span></div>'+
       '<div class="qt">'+q.q+'</div>'+opts+'</div>';
   }).join('');
   const chips = [['all','الكل'],['mcq','اختيار من متعدد'],['tf','صح وغلط'],['essay','مقالي']]
@@ -679,11 +679,11 @@ function mmFull(i){
   return false;
 }
 function l_title_slug(){
-  try{ var s=subj(state.sid), l=les(state.sid,state.lid); return l?(state.sid+'-'+state.lid):''; }catch(e){ return ''; }
+  try{ var s=subj(state.sid,state.gid), l=les(state.sid,state.lid,state.gid); return l?(state.sid+'-'+state.lid):''; }catch(e){ return ''; }
 }
 function mindMapPage(gid,sid,lid){
   state.gid=gid; state.sid=sid;
-  const s=subj(sid), l=les(sid,lid); if(!s||!l) return home();
+  const s=subj(sid,gid), l=les(sid,lid,gid); if(!s||!l) return home();
 
   return page(topHTML('خريطة: '+l.title,'#/lesson/'+gid+'/'+sid+'/'+lid)+'<main>'+
     mmMobile(l)+mmPage(l)+
@@ -693,6 +693,7 @@ function mindMapPage(gid,sid,lid){
 
 function render(){
   const h=(location.hash||'#/home').replace(/^#\/?/,'').split('/');
+  if(h[0]==='quiz') state.gid=h[2]; else if(h[1]) state.gid=h[1];
   let html='';
   if(h[0]===''||h[0]==='home') html=home();
   else if(h[0]==='grade') html=gradePage(h[1]);
@@ -706,12 +707,12 @@ function render(){
   else if(h[0]==='quiz'){
     const qback='#/subject/'+h[2]+'/'+h[3];
     if(h[1]==='lesson'){
-      const l=les(h[3],h[4]), qs=(l&&l.questions)||[];
+      const l=les(h[3],h[4],h[2]), qs=(l&&l.questions)||[];
       const key='lesson/'+h[2]+'/'+h[3]+'/'+h[4];
       if(!qs.length) html=emptyQuizPage(qback,'الدرس ده');
       else { if(!state.quiz||state.quiz.key!==key) startQuiz(qs,l.title,qback,key); html=quizView(); }
     } else {
-      const s=subj(h[3]), qs=allQ().filter(q=>q.sid===h[3]);
+      const s=subj(h[3],h[2]), qs=allQ().filter(q=>q.sid===h[3]);
       const key2='subject/'+h[2]+'/'+h[3];
       if(!qs.length) html=emptyQuizPage(qback,'المادة دي');
       else { if(!state.quiz||state.quiz.key!==key2) startQuiz(qs,'مادة '+(s?s.name:''),qback,key2); html=quizView(); }

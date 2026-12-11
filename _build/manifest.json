@@ -87,6 +87,14 @@
    "icon": "٦",
    "file": "prep1-namazeg.json",
    "on": true
+  },
+  {
+   "id": "fiqh",
+   "g": "prep2",
+   "name": "الفقه الشافعي",
+   "icon": "١",
+   "file": "prep2-fiqh-shafii.json",
+   "on": true
   }
  ]
 }

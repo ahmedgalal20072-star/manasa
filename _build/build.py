@@ -13,7 +13,11 @@ for s in man['subjects']:
     if lessons:
         for g in grades:
             if g['id']==s['g']: g['on']=True
-    subs.append({'id':s['id'],'name':s['name'],'icon':s['icon'],'g':s['g'],'lessons':lessons})
+    ent={'id':s['id'],'name':s['name'],'icon':s['icon'],'g':s['g'],'lessons':lessons}
+    _src=json.load(open(p,encoding='utf-8')) if os.path.exists(p) else {}
+    if _src.get('objectives'): ent['objectives']=_src['objectives']
+    if _src.get('objLead'): ent['objLead']=_src['objLead']
+    subs.append(ent)
 # قاعدة أحمد: التعريفات تتفصل أسطر — «لغةً» في سطر، و«اصطلاحًا/شرعًا» في سطر
 DEF=re.compile(r'([.؛])\s*(وفي الاصطلاح|واصطلاحًا|واصطلاحا|واصطلاحاً|وفي الشرع|وشرعًا|وشرعا|وشرعاً|وفي اللغة|ولغةً|ولغة)\s*:')
 def split_defs(t):

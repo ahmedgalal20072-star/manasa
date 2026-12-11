@@ -93,7 +93,7 @@ def fmt_ordinals(t):
     out=t
     for w,d in ORD.items():
         out=re.sub(r'(<br>\s*)?'+w+r'\s*:\s*', lambda m: (m.group(1) or '<br>')+d+'- ', out)
-    return out.lstrip('<br>')
+    return re.sub(r'^(?:<br>\s*)+','',out)
 def fmt_bold(t):
     if not isinstance(t,str) or ':' not in t: return t
     parts=re.split(r'(<br\s*/?>)', t)
@@ -115,7 +115,8 @@ for sub in subs:
             if not sec.get('raw'):
                 v=fmt_bullets(fmt_verses(sec.get('p','')))
                 v=fmt_lists(v, keep_lead=bool(sec.get('keep_lead')))
-                sec['p']=re.sub(r'(?:<br>\s*){2,}','<br>',fmt_bold(fmt_ordinals(v))).lstrip('<br>')
+                sec['p']=re.sub(r'(?:<br>\s*){2,}','<br>',fmt_bold(fmt_ordinals(v)))
+                sec['p']=re.sub(r'^(?:<br>\s*)+','',sec['p'])
         for q in L.get('questions',[]):
             q['q']=fmt_lists(q.get('q',''))
             if isinstance(q.get('o'),list): q['o']=[fmt_lists(x) for x in q['o']]

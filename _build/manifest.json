@@ -67,10 +67,18 @@
   {
    "id": "fiqh",
    "g": "prep1",
-   "name": "الفقه الحنفي",
+   "name": "الفقه الشافعي",
    "icon": "٥",
-   "file": "prep1-fiqh.json",
-   "on": true
+   "file": "prep1-fiqh-shafii.json",
+   "on": true,
+   "cards": [
+    {
+     "id": "fiqh-madhahib",
+     "name": "فقه المذاهب الأخرى",
+     "icon": "٥",
+     "file": "prep1-fiqh.json"
+    }
+   ]
   },
   {
    "id": "namazeg",

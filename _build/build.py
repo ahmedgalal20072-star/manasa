@@ -18,6 +18,11 @@ for s in man['subjects']:
     if _src.get('objectives'): ent['objectives']=_src['objectives']
     if _src.get('objLead'): ent['objLead']=_src['objLead']
     subs.append(ent)
+    for c in s.get('cards') or []:
+        p2=os.path.join(B,'subjects',c['file'])
+        les2=json.load(open(p2,encoding='utf-8')).get('lessons',[]) if os.path.exists(p2) else []
+        subs.append({'id':c['id'],'name':c['name'],'icon':c.get('icon',''),'g':s['g'],
+                     'lessons':les2,'hidden':True,'parent':s['id']})
 # قاعدة أحمد: التعريفات تتفصل أسطر — «لغةً» في سطر، و«اصطلاحًا/شرعًا» في سطر
 DEF=re.compile(r'([.؛])\s*(وفي الاصطلاح|واصطلاحًا|واصطلاحا|واصطلاحاً|وفي الشرع|وشرعًا|وشرعا|وشرعاً|وفي اللغة|ولغةً|ولغة)\s*:')
 def split_defs(t):

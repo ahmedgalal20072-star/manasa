@@ -256,7 +256,7 @@ function home(){
     ICON+'<div class="nm">'+x.name+'</div></a>';
   const acc = (t,inner) => '<details class="acc"><summary><span class="acc-t">'+t+'</span></summary><div class="acc-b">'+inner+'</div></details>';
   const g = st => D.grades.filter(x=>x.stage===st).map(card).join('');
-  let s = D.subjects.filter(x=>x.g==='prep1').map(x=>'<a class="subj" href="#/subject/prep1/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
+  let s = D.subjects.filter(x=>x.g==='prep1'&&!x.hidden).map(x=>'<a class="subj" href="#/subject/prep1/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
     '<div><div class="nm">'+x.name+'</div><div class="mt">'+ar(x.lessons.length)+' دروس · '+ar(x.lessons.reduce((a,l)=>a+l.questions.length,0))+' سؤال</div></div></a>').join('');
   return page(headerHTML()+navHTML()+'<main>'+
     '<div class="sec-title">المراحل الدراسية</div>'+
@@ -272,7 +272,7 @@ function home(){
 function gradePage(gid){
   const g=D.grades.find(x=>x.id===gid);
   if(!g||!g.on) return page(topHTML(g?g.name:'',"#/home")+'<main><div class="card">هذا الصف قيد الإعداد، وسيُضاف محتواه قريبًا.</div></main>'+SIG);
-  let s=D.subjects.filter(x=>x.g===gid).map(x=>'<a class="subj" href="#/subject/'+gid+'/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
+  let s=D.subjects.filter(x=>x.g===gid&&!x.hidden).map(x=>'<a class="subj" href="#/subject/'+gid+'/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
     '<div><div class="nm">'+x.name+'</div><div class="mt">'+ar(x.lessons.length)+' دروس · '+ar(x.lessons.reduce((a,l)=>a+l.questions.length,0))+' سؤال</div></div></a>').join('');
   return page(topHTML(g.name,"#/home")+'<main><div class="sec-title">المواد</div>'+s+'</main>'+SIG);
 }
@@ -282,7 +282,10 @@ function subjectPage(gid,sid){
   const s=subj(sid); if(!s) return home();
   let ls=s.lessons.map((l,i)=>'<a class="lesson" href="#/lesson/'+gid+'/'+sid+'/'+l.id+'">'+
     '<div class="num">'+ar(i+1)+'</div><div class="t">'+l.title+'</div><div class="go">شرح ›</div></a>').join('');
-  return page(topHTML(s.name,'#/grade/'+gid)+'<main>'+objCard(s,'أهداف الوحدة')+'<div class="card">'+ls+'</div>'+
+  const kids=D.subjects.filter(x=>x.parent===sid).map(x=>'<a class="subj" href="#/subject/'+gid+'/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
+    '<div><div class="nm">'+x.name+'</div><div class="mt">'+ar(x.lessons.length)+' دروس · '+ar(x.lessons.reduce((a,l)=>a+l.questions.length,0))+' سؤال</div></div></a>').join('');
+  return page(topHTML(s.name,'#/grade/'+gid)+'<main>'+objCard(s,'أهداف الوحدة')+
+    (kids?'<div class="card">'+kids+'</div>':'')+'<div class="card">'+ls+'</div>'+
     '<a class="btn" href="#/quiz/subject/'+gid+'/'+sid+'">اختبر نفسك في المادة</a>'+
     '<a class="btn ghost" href="#/bank/'+gid+'/'+sid+'">بنك أسئلة '+s.name+'</a></main>'+SIG);
 }

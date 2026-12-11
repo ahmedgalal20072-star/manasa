@@ -103,6 +103,14 @@
    "icon": "٢",
    "file": "prep2-aqeedah.json",
    "on": true
+  },
+  {
+   "id": "fiqh",
+   "g": "prep3",
+   "name": "الفقه الشافعي",
+   "icon": "١",
+   "file": "prep3-fiqh-shafii.json",
+   "on": true
   }
  ]
 }

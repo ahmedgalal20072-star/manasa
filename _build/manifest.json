@@ -95,6 +95,14 @@
    "icon": "١",
    "file": "prep2-fiqh-shafii.json",
    "on": true
+  },
+  {
+   "id": "aqeedah",
+   "g": "prep2",
+   "name": "أصول الدين",
+   "icon": "٢",
+   "file": "prep2-aqeedah.json",
+   "on": true
   }
  ]
 }

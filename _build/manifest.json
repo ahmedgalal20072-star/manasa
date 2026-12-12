@@ -215,6 +215,14 @@
    "icon": "٢",
    "file": "sec3-hadith.json",
    "on": true
+  },
+  {
+   "id": "tafsir",
+   "g": "sec3",
+   "name": "التفسير",
+   "icon": "٣",
+   "file": "sec3-tafsir.json",
+   "on": true
   }
  ]
 }

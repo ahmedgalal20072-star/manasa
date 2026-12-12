@@ -151,6 +151,14 @@
    "icon": "٢",
    "file": "sec1-hadeeth.json",
    "on": true
+  },
+  {
+   "id": "tafsir",
+   "g": "sec1",
+   "name": "التفسير",
+   "icon": "٣",
+   "file": "sec1-tafsir.json",
+   "on": true
   }
  ]
 }

@@ -1,0 +1,37 @@
+{
+ "id": "sec3-hadith",
+ "name": "الحديث",
+ "g": "sec3",
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "مقدمة الكتاب",
+   "pages": "٣-٤",
+   "sections": [
+    {
+     "h": "الدرس",
+     "raw": true,
+     "p": "<div style='text-align:center;margin:10px 0'>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div><div style='text-align:center;color:#c2185b;font-weight:bold;font-size:1.2em;margin:10px 0'>مقدمة</div><div style='line-height:2;margin-top:8px'>الحمد لله، والصلاة والسلام على سيدنا محمد، وعلى آله وصحبه أجمعين.</div><div style='text-align:center;color:#c2185b;font-weight:bold;font-size:1.2em;margin:10px 0'>وبعد:</div><div style='line-height:2;margin-top:8px'>فهذا كتاب (تيسير فتح المبدي بشرح مختصر الزبيدي) في الحديث الشريف المقرر على طلاب الصف الثالث الثانوي الأزهري، وقد قمنا بوضعه شعورًا منا بحاجة أبنائنا الطلاب إلى كتاب يسهل عليهم استذكار دروسهم، واستحضار معلوماتهم، وفهم الأحاديث وربطها بواقعهم المعاصر.</div><div style='line-height:2;margin-top:8px'>وقد راعينا في تأليفه الأسلوب السهل، والعبارة الواضحة، وسلكنا في هذا المنهج الآتي:</div><div style='line-height:2;margin-right:18px'>- ١- وضع عناوين مناسبة تُبيِّن مقاصد الحديث.</div><div style='line-height:2;margin-right:18px'>- ٢- شرح معاني الكلمات الغريبة الواردة في الحديث.</div><div style='line-height:2;margin-right:18px'>- ٣- بيان بعض الوجوه الإعرابية واللطائف البلاغية الواردة في الحديث.</div><div style='line-height:2;margin-right:18px'>- ٤- الاهتمام بالمسائل والقضايا التي تناولها الحديث.</div><div style='line-height:2;margin-right:18px'>- ٥- معرفة بعض ما يرشد إليه الحديث من آداب وأحكام.</div><div style='line-height:2;margin-right:18px'>- ٦- الأحاديث التي وجدت في أثناء الشرح قمنا بتخريجها.</div><div style='line-height:2;margin-top:8px'>ونحن نسجل اغتباطنا بهذا التيسير، ليكون لبنة صالحة في بناء أبنائنا الطلاب؛ ليكونوا نافعين لأنفسهم ومجتمعهم وأمتهم ووطنهم.</div><div style='line-height:2;margin-top:8px'>والله من وراء القصد، وهو الهادي إلى سواء السبيل</div><div style='text-align:center;color:#c2185b;font-weight:bold;font-size:1.2em;margin:10px 0'>إعداد لجنة إعداد وتطوير المناهج بالأزهر الشريف</div><div style='text-align:center;margin:10px 0'>✻ ✻ ✻</div>"
+    }
+   ],
+   "summary": "مقدمة الكتاب: الحمد والصلاة على النبي ﷺ، والتعريف بالكتاب (تيسير فتح المبدي بشرح مختصر الزبيدي) المقرر على الصف الثالث الثانوي الأزهري، والمنهج الذي سلكه في تأليفه: عناوين مقاصد الحديث، وشرح غريب الكلمات، والوجوه الإعرابية واللطائف البلاغية، والمسائل والقضايا، وآداب الحديث وأحكامه، وتخريج الأحاديث.",
+   "notes": "",
+   "questions": []
+  },
+  {
+   "id": "l2",
+   "title": "أهداف الدراسة",
+   "pages": "٥",
+   "sections": [
+    {
+     "h": "الدرس",
+     "raw": true,
+     "p": "<div style='text-align:center;color:#c2185b;font-weight:bold;font-size:1.2em;margin:10px 0'>أهداف الدراسة</div><div style='line-height:2;margin-top:8px'>بنهاية دراسة مادة الحديث يُتَوَقَّع من الطالب أن:</div><div style='line-height:2;margin-right:18px'>- ١- يدرك معاني الأحاديث المتعلقة بالشهادتين، وأخوة الإسلام، وحرمة دم المسلم، والصلاة، والصوم، والبرّ، والصِّلة، والآداب، وفضائل القرآن، والذِّكْر، وصفة الجنة، وحسن الظن بالله ـ تعالى ـ، وغير ذلك.</div><div style='line-height:2;margin-right:18px'>- ٢- يعرف معاني المفردات الغامضة.</div><div style='line-height:2;margin-right:18px'>- ٣- يقف على شرح وبيان الأحاديث المقررة.</div><div style='line-height:2;margin-right:18px'>- ٤- يقف على أوجه الإعراب الواردة في الأحاديث.</div><div style='line-height:2;margin-right:18px'>- ٥- يتذوق الأسرار البلاغية الواردة في الأحاديث.</div><div style='line-height:2;margin-right:18px'>- ٦- يستنبط الدروس المستفادة من الأحاديث.</div><div style='text-align:center;margin:10px 0'>✻ ✻ ✻</div>"
+    }
+   ],
+   "summary": "الأهداف المتوقعة من دراسة مادة الحديث بنهاية المقرر: إدراك معاني الأحاديث في الشهادتين وأخوة الإسلام وحرمة دم المسلم والصلاة والصوم والبر والصلة والآداب وفضائل القرآن والذكر وصفة الجنة وحسن الظن بالله، ومعرفة المفردات الغامضة، والوقوف على الشرح وأوجه الإعراب والأسرار البلاغية، واستنباط الدروس المستفادة.",
+   "notes": "",
+   "questions": []
+  }
+ ]
+}

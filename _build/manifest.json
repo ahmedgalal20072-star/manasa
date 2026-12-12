@@ -207,6 +207,14 @@
    "icon": "١",
    "file": "sec3-tawhid.json",
    "on": true
+  },
+  {
+   "id": "hadith",
+   "g": "sec3",
+   "name": "الحديث",
+   "icon": "٢",
+   "file": "sec3-hadith.json",
+   "on": true
   }
  ]
 }

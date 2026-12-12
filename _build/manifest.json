@@ -127,6 +127,14 @@
    "icon": "٣",
    "file": "prep3-namazeg.json",
    "on": true
+  },
+  {
+   "id": "fiqh-hanafi",
+   "g": "prep3",
+   "name": "الفقه الحنفي",
+   "icon": "٤",
+   "file": "prep3-fiqh-hanafi.json",
+   "on": true
   }
  ]
 }

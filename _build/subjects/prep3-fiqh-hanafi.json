@@ -6492,7 +6492,7 @@
   {
    "id": "l68",
    "title": "نماذج على فرض الربع",
-   "pages": "١٣٩",
+   "pages": "١٣٩-١٤٠",
    "sections": [
     {
      "h": "١- ماتت امرأة عن: زوج - بنت - عم",
@@ -6503,9 +6503,97 @@
      "h": "٢- مات رجل عن: زوجة - أخت شقيقة - أخ لأب",
      "raw": true,
      "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزوجة</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٤</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عدمُ وجودِ فرعٍ وارثٍ للميِّتِ مُطلقًا</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأخت الشقيقة</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عدمُ وجودِ فرعٍ وارثٍ للميِّتِ مُطلقًا أو أبٍ أو أخٍ شقيقٍ أو مساوٍ لها في الدَّرجة</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأخ لأب</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لكونه أقربَ عاصبٍ</td></tr></tbody></table>"
+    },
+    {
+     "h": "٣- تُوفِّيَ رَجُلٌ عن: زوجتينِ - أختٍ لأبٍ - عَمٍّ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزوجتان</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٤</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عدمُ وجودِ فرعٍ وارثٍ للميتِ مُطلقًا</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُخْتُ لأبٍ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عدمُ وجودِ فرعٍ وارثٍ للميِّتِ أو أبٍ أو أخٍ شقيقٍ أو أختٍ شقيقةٍ أو ذَكَرٍ يُعصِّبُها، أو مساوٍ لها في الدَّرجةِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">العَمُّ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لكونه أقربَ عاصبٍ فهو عصبةٌ بنفسه</td></tr></tbody></table>"
     }
    ],
-   "summary": "نموذجان تطبيقيان على فرض الربع بجدولي الوارث وفرضه والسبب.",
+   "summary": "ثلاثة نماذج تطبيقية على فرض الربع بجدول الوارث وفرضه والسبب.",
+   "notes": "",
+   "questions": []
+  },
+  {
+   "id": "l69",
+   "title": "أصحاب الثمن ونماذجه",
+   "pages": "١٤١-١٤٢",
+   "sections": [
+    {
+     "h": "ثالثًا- أصحاب الثمن",
+     "p": "الثُّمُنُ فَرْضُ: الزَّوْجةِ والزَّوْجَتَيْنِ والزَّوْجاتِ.<br>- تَخْتَصُّ به الواحِدةُ ويشترِكُ فيه الأكثرُ بالتَّسْوية.<br>- وذلك: عندَ وجودِ الفرعِ الوارثِ مُطلقًا ذَكَرًا كان أو أُنثى.<br><b>دليلُ إرث الزَّوْجةِ فَرْضَ الثُّمُنِ:</b> قوله تعالى: <span class=\"ayah\">﴿فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم﴾</span> (١)."
+    },
+    {
+     "h": "نماذج على فرض الثُّمُن: ١- تُوفِّيَ رَجُلٌ عن: زوجةٍ - بنتٍ - أخٍ شقيقٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجةُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٨</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لِوجودِ فرعٍ وارثٍ للميتِ وهو (البِنْت)</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">البِنْتُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لانفرادِها عن ذَكَرٍ يُعصِّبُها أو مساوٍ لها في الدَّرجة</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأخُ الشقيقُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لكونه أقربَ عاصبٍ فهو عاصبٌ بنفسه</td></tr></tbody></table>"
+    },
+    {
+     "h": "٢- تُوفِّيَ رَجُلٌ عن: ثلاثِ زوجاتٍ - بنتِ ابنِ الابنِ - ابنِ عَمٍّ شقيقٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزوجات الثلاث</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٨</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ فرعٍ وارثٍ للميتِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">بنت ابن الابن</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ للميِّتِ أقربَ منها أو ذَكَرٍ يُعصِّبُها أو مساوٍ لها في الدَّرجة</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">ابن العم الشقيق</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لكونه أقربَ عاصبٍ فهو عاصبٌ بنفسه</td></tr></tbody></table>"
+    }
+   ],
+   "summary": "أصحاب فرض الثمن: الزوجة والزوجتان والزوجات، وحالة استحقاقهن للثمن، ودليل إرث الزوجة فرض الثمن، ونموذجان تطبيقيان.",
+   "notes": "الهامش (١) ص١٤١: سورة النساء، الآية: ١٢. وفي ص١٤٢ كُتب في رأس النموذج «بنت ابن ابن» وفي جدوله «بنت ابن الابن»، وأُثبتت عبارة الجدول.",
+   "questions": []
+  },
+  {
+   "id": "l70",
+   "title": "أصحاب فرض الثُّلثين",
+   "pages": "١٤٣-١٤٤",
+   "sections": [
+    {
+     "h": "أصحاب فرض الثُّلثين",
+     "p": "الثُّلثانِ فَرْضُ أربعةٍ:<br>١- البنتان الصُّلبيَّتان فأكثر.<br>٢- بنتا الابن فأكثر.<br>٣- الأُختان الشَّقيقتان فأكثر.<br>٤- الأُختان لأب فأكثر."
+    },
+    {
+     "h": "رسم توضيحي: أصحاب فرض الثُّلثين (ص١٤٣)",
+     "raw": true,
+     "p": "أصحاب فرض الثُّلثين:<br>• البنتان الصُّلبيَّتان فأكثر<br>• بنتا الابن فأكثر<br>• الأُختان الشَّقيقتان فأكثر<br>• الأُختان لأب فأكثر"
+    },
+    {
+     "h": "أولًا- البنتان الصُّلبيَّتان فأكثر",
+     "p": "البنتان الصُّلبيَّتان فأكثرُ هنَّ فَرْضُ الثُّلثين عند:<br>عدمِ وجودِ مُعصِّبٍ يُعصِّبُهن، أي: عدمِ (الابن)."
+    },
+    {
+     "h": "ثانيًا- بنتا الابن فأكثر",
+     "p": "بنتا الابن فأكثرُ هنَّ فَرْضُ الثُّلثين عند:<br>١- عدمِ وجودِ مُعصِّبٍ يُعصِّبُهن.<br>٢- عدمِ وجودِ فرعٍ وارثٍ أقربَ للميِّتِ منهنَّ."
+    },
+    {
+     "h": "ثالثًا- الأُختان الشَّقيقتان فأكثر",
+     "p": "الأُختان الشَّقيقتان فأكثرُ هنَّ فَرْضُ الثُّلثين عند:<br>١- عدمِ وجودِ مُعصِّبٍ يُعصِّبُهن.<br>٢- عدمِ وجودِ فرعٍ وارثٍ للميِّتِ مُطلقًا.<br>٣- عدمِ وجودِ الأصلِ الوارثِ المذكَّرِ الأبِ اتِّفاقًا والجَدِّ عند الإمام."
+    },
+    {
+     "h": "رابعًا- الأُختان لأب فأكثر",
+     "p": "الأُختان لأب فأكثرُ هنَّ فَرْضُ الثُّلثين عند:<br>١- عدمِ وجودِ مُعصِّبٍ يُعصِّبُهن.<br>٢- عدمِ وجودِ فرعٍ وارثٍ للميِّتِ.<br>٣- عدمِ وجودِ الأصلِ الوارثِ المذكَّرِ.<br>٤- عدمِ وجودِ أخٍ أو أُختٍ شقيقةٍ."
+    },
+    {
+     "h": "دليل فرض الثُّلثين",
+     "p": "لقوله تعالى: <span class=\"ayah\">﴿فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ﴾</span> (١)."
+    }
+   ],
+   "summary": "أصحاب فرض الثُّلثين أربعة: البنتان الصُّلبيَّتان وبنتا الابن والأُختان الشَّقيقتان والأُختان لأب فأكثر، وشروط استحقاق كل منهن، ودليل فرض الثُّلثين.",
+   "notes": "الهامش (١) ص١٤٤: سورة النساء، من الآية: ١١.",
+   "questions": []
+  },
+  {
+   "id": "l71",
+   "title": "نماذج على فرض الثُّلثين",
+   "pages": "١٤٥",
+   "sections": [
+    {
+     "h": "نماذج على فرض الثُّلثين: ١- تُوفِّيَ رَجُلٌ عن: زوجةٍ - بنتينِ - أخٍ شقيقٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجةُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٨</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ فرعٍ وارثٍ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">البنتين</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">٢/٣</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لانفرادِهما عن مُعصِّبٍ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأخ الشقيق</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لكونه أقربَ عاصبٍ</td></tr></tbody></table>"
+    },
+    {
+     "h": "٢- مات رجلٌ وترك: زوجةً - أُختينِ شقيقتينِ - عمًّا شقيقًا",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجةُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٤</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُختين ش</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">٢/٣</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ للميِّتِ مُطلقًا أو أصلٍ وارثٍ أو ذَكَرٍ يُعصِّبُهما</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">العم ش</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عاصبٌ بنفسه وهو أقربُ عاصبٍ</td></tr></tbody></table>"
+    }
+   ],
+   "summary": "نموذجان تطبيقيان على فرض الثُّلثين بجدولي الوارث وفرضه والسبب.",
    "notes": "",
    "questions": []
   }

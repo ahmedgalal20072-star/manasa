@@ -167,6 +167,14 @@
    "icon": "٤",
    "file": "sec1-shafii.json",
    "on": true
+  },
+  {
+   "id": "aqeedah",
+   "g": "sec2",
+   "name": "التوحيد",
+   "icon": "١",
+   "file": "sec2-aqeedah.json",
+   "on": true
   }
  ]
 }

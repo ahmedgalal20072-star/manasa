@@ -223,6 +223,14 @@
    "icon": "٣",
    "file": "sec3-tafsir.json",
    "on": true
+  },
+  {
+   "id": "shafii",
+   "g": "sec3",
+   "name": "الفقه الشافعي",
+   "icon": "٤",
+   "file": "sec3-shafii.json",
+   "on": true
   }
  ]
 }

@@ -175,6 +175,14 @@
    "icon": "١",
    "file": "sec2-aqeedah.json",
    "on": true
+  },
+  {
+   "id": "hadith",
+   "g": "sec2",
+   "name": "الحديث",
+   "icon": "٢",
+   "file": "sec2-hadith.json",
+   "on": true
   }
  ]
 }

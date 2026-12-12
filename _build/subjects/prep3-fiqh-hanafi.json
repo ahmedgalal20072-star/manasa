@@ -6580,7 +6580,7 @@
   {
    "id": "l71",
    "title": "نماذج على فرض الثُّلثين",
-   "pages": "١٤٥",
+   "pages": "١٤٥-١٤٦",
    "sections": [
     {
      "h": "نماذج على فرض الثُّلثين: ١- تُوفِّيَ رَجُلٌ عن: زوجةٍ - بنتينِ - أخٍ شقيقٍ",
@@ -6591,10 +6591,84 @@
      "h": "٢- مات رجلٌ وترك: زوجةً - أُختينِ شقيقتينِ - عمًّا شقيقًا",
      "raw": true,
      "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجةُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٤</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُختين ش</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">٢/٣</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ للميِّتِ مُطلقًا أو أصلٍ وارثٍ أو ذَكَرٍ يُعصِّبُهما</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">العم ش</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عاصبٌ بنفسه وهو أقربُ عاصبٍ</td></tr></tbody></table>"
+    },
+    {
+     "h": "٣- تُوفِّيَت امرأةٌ عن: زوجٍ - بنتي ابنٍ - ابنِ أخٍ لأبٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٤</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ فرعٍ وارثٍ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">بنتا الابن</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">٢/٣</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ للميِّتِ أقربَ منهما أو ذَكَرٍ يُعصِّبُهما</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">ابن الأخ لأب</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لكونه أقربَ عاصبٍ</td></tr></tbody></table>"
     }
    ],
-   "summary": "نموذجان تطبيقيان على فرض الثُّلثين بجدولي الوارث وفرضه والسبب.",
+   "summary": "ثلاثة نماذج تطبيقية على فرض الثُّلثين بجدول الوارث وفرضه والسبب.",
    "notes": "",
+   "questions": []
+  },
+  {
+   "id": "l72",
+   "title": "أصحاب فرض الثُّلث ونماذجه",
+   "pages": "١٤٧-١٤٨",
+   "sections": [
+    {
+     "h": "أصحاب فرض الثُّلث",
+     "p": "أصحابُ فرضِ الثُّلث:<br>١- الأُمُّ. ٢- الإخوةُ لأمٍّ."
+    },
+    {
+     "h": "أولًا- الأُمُّ",
+     "p": "تستحقُّ الأُمُّ الثُّلثَ بشرطين هما:<br>١- عدمُ وجودِ فرعٍ وارثٍ للميِّتِ مُطلقًا ذَكَرًا كان أو أنثى.<br>٢- عدمُ وجودِ اثنين فأكثرَ من الإخوةِ أو الأخواتِ، سواء أكانوا أشقاء أم لأبٍ أم لأمٍّ ذكورًا كانوا أو إناثًا.<br><b>دليل إرث الأُمِّ فرض الثُّلث:</b> قوله تعالى: <span class=\"ayah\">﴿فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ﴾</span> (١)."
+    },
+    {
+     "h": "ثانيًا: الاثنان فأكثر من ولد الأُمِّ",
+     "p": "الاثنان فأكثرُ من ولدِ الأُمِّ (الإخوةُ والأخواتُ لأمٍّ) ذكورًا كانوا أو إناثًا. وهذا عند:<br>١- عدمِ وجودِ الفرعِ الوارثِ مُطلقًا.<br>٢- عدمِ وجودِ الأصلِ الوارثِ المذكَّرِ: يستوي في الثُّلثِ الذَّكَرُ والأنثى؛ لقوله تعالى: <span class=\"ayah\">﴿فَهُمْ شُرَكَاءُ فِي الثُّلُثِ﴾</span>، والشركةُ تقتضي المساواة."
+    },
+    {
+     "h": "رسم توضيحي: أصحاب فرض الثُّلث (ص١٤٧)",
+     "raw": true,
+     "p": "أصحاب فرض الثُّلث:<br>• الأُمّ<br>• الإخوة لأم"
+    },
+    {
+     "h": "نماذج على فرض الثُّلث: ١- توفي عن: أُمٍّ - أُختٍ شقيقةٍ - عمٍّ لأبٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُمُّ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٣</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ، أو عددٍ من الإخوةِ والأخواتِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُخْتُ الشَّقيقةُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عدمُ وجودِ فرعٍ وارثٍ أو أبٍ أو ذَكَرٍ يُعصِّبُها</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">العمُّ لأب</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لأنَّه عاصبٌ بنفسه وهو أقربُ عاصبٍ</td></tr></tbody></table>"
+    },
+    {
+     "h": "٢- تُوفِّيَت عن: زوجٍ - ثلاثةِ إخوةٍ لأمٍّ - أخٍ شقيقٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:34%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:14%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ الفرعِ الوارثِ مُطلقًا</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">ثلاثة إخوة لأم</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٣</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لعدمِ وجودِ فرعٍ وارثٍ للميتِ مُطلقًا أو أبٍ أو جَدٍّ، أي: لعدمِ وجودِ مَن يَحجُبُهم</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأخ الشقيق</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">عاصبٌ بنفسه، وهو أقربُ عاصبٍ</td></tr></tbody></table>"
+    }
+   ],
+   "summary": "أصحاب فرض الثُّلث: الأُمّ والإخوة لأم، وشروط استحقاق كل منهما، ودليل إرث الأُمّ فرض الثُّلث، ونموذجان تطبيقيان.",
+   "notes": "الهامش (١) ص١٤٧: سورة النساء، من الآية: ١١.",
+   "questions": []
+  },
+  {
+   "id": "l73",
+   "title": "أصحاب فرض السُّدُس: الأب والأُمّ",
+   "pages": "١٤٩-١٥٠",
+   "sections": [
+    {
+     "h": "أصحاب فرض السُّدُس",
+     "p": "السُّدُسُ فرضُ سبعةٍ وهم إجمالًا:<br>١- الأب. ٢- الأُمُّ. ٣- الجَدُّ الصحيح. ٤- الجَدّات. ٥- بنت الابن مع البنت الصليبية تكملةً للثُّلثين. ٦- الأُخت لأب مع الأُخت الشقيقة تكملةً للثُّلثين. ٧- ولد الأُمِّ المفرد ذكرًا كان أو أنثى."
+    },
+    {
+     "h": "١- الأب",
+     "p": "يستحقُّ الأبُ فرضَ السُّدُسِ عند: وجودِ الفرعِ الوارثِ مُطلقًا.<br>لكن مع الفرعِ الوارثِ (المذكَّر) يرثُ السُّدُسَ فرضًا (فقط).<br>ومع الفرعِ الوارثِ (المؤنَّث) يرثُ السُّدُسَ فرضًا والباقي تعصيبًا.<br><b>دليل إرث الأب فرض السُّدُس:</b> قوله تعالى: <span class=\"ayah\">﴿وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ﴾</span> (١)."
+    },
+    {
+     "h": "مثال تطبيقي: مات عن: أبٍ - أُمٍّ - زوجةٍ - بنتِ ابنٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:24%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:24%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأبُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">السُّدُسُ فرضًا والباقي تعصيبًا</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ الفرعِ الوارثِ المؤنَّثِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُمُّ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٦</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ الفرعِ الوارثِ (بنت الابن)</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجةُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٨</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ الفرعِ الوارثِ (بنت الابن)</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">بِنْتُ الابنِ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٢</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">للاِنفرادِ وعدمِ وجودِ معصِّبٍ</td></tr></tbody></table>"
+    },
+    {
+     "h": "٢- الأُمُّ",
+     "p": "تستحقُّ الأُمُّ فرضَ السُّدُسِ:<br>أ- عندَ وجودِ الفرعِ الوارثِ مُطلقًا.<br>ب- أو عندَ وجودِ عددٍ من الإخوةِ والأخواتِ مُطلقًا وارثينَ أو محجوبينَ.<br><b>دليل إرث الأُمِّ فرض السُّدُس:</b> قوله تعالى: <span class=\"ayah\">﴿فَإِن كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ﴾</span> (١)."
+    },
+    {
+     "h": "مثال تطبيقي: مات شخصٌ عن: أبٍ - أُمٍّ - زوجٍ - ابنٍ",
+     "raw": true,
+     "p": "<table style=\"width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px\"><thead><tr><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:24%\">الوارث</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:24%\">فرضه</th><th style=\"border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:52%\">السبب</th></tr></thead><tbody><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأبُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">السُّدُسُ فرضًا</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ الفرعِ الوارثِ المذكَّرِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الأُمُّ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٦</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ الفرعِ الوارثِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الزَّوْجُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">١/٤</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لوجودِ الفرعِ الوارثِ</td></tr><tr><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الابنُ</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">الباقي تعصيبًا</td><td style=\"border:1px solid #cfd8d3;padding:6px;word-break:break-word\">لأنَّه أقربُ عصبةٍ</td></tr></tbody></table>"
+    }
+   ],
+   "summary": "السُّدُس فرض سبعة على الإجمال، ثم الأب: حالة استحقاقه للسدس ودليله ومثال تطبيقي، والأُمّ: حالتا استحقاقها للسدس ودليله ومثال تطبيقي.",
+   "notes": "في ص١٤٩ كُتبت «البنت الصليبية» كما في المطبوع (والمراد الصُّلبيَّة). الهامش (١) ص١٤٩ و(١) ص١٥٠: سورة النساء، الآية: ١١.",
    "questions": []
   }
  ]

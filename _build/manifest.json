@@ -119,6 +119,14 @@
    "icon": "٢",
    "file": "prep3-aqeedah.json",
    "on": true
+  },
+  {
+   "id": "namazeg",
+   "g": "prep3",
+   "name": "نماذج الامتحانات الاسترشادية",
+   "icon": "٣",
+   "file": "prep3-namazeg.json",
+   "on": true
   }
  ]
 }

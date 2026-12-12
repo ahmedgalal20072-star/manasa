@@ -183,6 +183,14 @@
    "icon": "٢",
    "file": "sec2-hadith.json",
    "on": true
+  },
+  {
+   "id": "tafsir",
+   "g": "sec2",
+   "name": "التفسير",
+   "icon": "٣",
+   "file": "sec2-tafsir.json",
+   "on": true
   }
  ]
 }

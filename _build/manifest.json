@@ -135,6 +135,14 @@
    "icon": "٤",
    "file": "prep3-fiqh-hanafi.json",
    "on": true
+  },
+  {
+   "id": "aqeedah",
+   "g": "sec1",
+   "name": "التوحيد",
+   "icon": "١",
+   "file": "sec1-aqeedah.json",
+   "on": true
   }
  ]
 }

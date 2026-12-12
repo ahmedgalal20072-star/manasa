@@ -7,22 +7,22 @@ import json
 OUT = '/downloads/gh-site/_build/subjects/prep3-namazeg.json'
 
 def table(rows):
-    h = ['<table style="width:100%;border-collapse:collapse;margin:8px 0">',
+    h = ['<table style="width:100%;table-layout:fixed;border-collapse:collapse;margin:8px 0;font-size:13px">',
          '<thead><tr>'
-         '<th style="border:1px solid #cfd8d3;padding:6px;background:#eef4f1">م</th>'
-         '<th style="border:1px solid #cfd8d3;padding:6px;background:#eef4f1">الدرجة</th>'
-         '<th style="border:1px solid #cfd8d3;padding:6px;background:#eef4f1">توقيع ولي الأمر</th>'
+         '<th style="border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:56%">م</th>'
+         '<th style="border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:24%">الدرجة</th>'
+         '<th style="border:1px solid #cfd8d3;padding:6px;background:#eef4f1;width:20%">التوقيع</th>'
          '</tr></thead><tbody>']
     for r in rows:
         h.append('<tr>'
-                 '<td style="border:1px solid #cfd8d3;padding:8px">%s</td>'
-                 '<td style="border:1px solid #cfd8d3;padding:8px">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) من (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</td>'
-                 '<td style="border:1px solid #cfd8d3;padding:8px">&nbsp;</td>'
+                 '<td style="border:1px solid #cfd8d3;padding:6px;word-break:break-word">%s</td>'
+                 '<td style="border:1px solid #cfd8d3;padding:8px">( &nbsp; ) من ( &nbsp; )</td>'
+                 '<td style="border:1px solid #cfd8d3;padding:6px">&nbsp;</td>'
                  '</tr>' % r)
     h.append('</tbody></table>')
     return ''.join(h)
 
-HEADER = 'الأزهر الشريف<br>منطقة: ......................................<br>إدارة: ......................................<br>معهد: ......................................'
+HEADER = 'الأزهر الشريف<br>منطقة: ...................<br>إدارة: ...................<br>معهد: ...................'
 
 n3 = {
  "id": "n3",
@@ -38,7 +38,7 @@ n3 = {
        ['التطبيق الأول', 'التطبيق الثاني', 'التطبيق الثالث', 'التطبيق الرابع',
         'التطبيق الخامس', 'التطبيق السادس', 'التطبيق السابع'])},
   {"h": "ملاحظات", "raw": True,
-   "p": 'ملاحظات:<br>......................................................................................................<br>......................................................................................................'},
+   "p": '<div style="border-bottom:1px dotted #9aa9a3;height:26px"></div><div style="border-bottom:1px dotted #9aa9a3;height:26px"></div><div style="border-bottom:1px dotted #9aa9a3;height:26px"></div>'},
   {"h": "باركود فيديوهات الشرح (ص١٩٥)", "raw": True,
    "p": 'لعرض فيديوهات الشرح قم بعمل مسح لهذا الباركود.<br><span style="font-size:13px;color:#5a6b64">الباركود مطبوع في الكتاب صفحة ١٩٥، ولم يُنقل صوريًّا.</span>'},
  ],

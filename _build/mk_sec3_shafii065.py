@@ -21,7 +21,7 @@ l={"id":"l100","title":"ما يشترط في اللحم المطعم والتص�
  "notes":"ص١٥٢ من الكتاب."}
 
 have={x['id'] for x in d['lessons']}
-if x['id'] not in have: d['lessons'].append(l)
+if l['id'] not in have: d['lessons'].append(l)
 d['lessons']=sorted(d['lessons'],key=lambda x:int(x['id'][1:]))
 json.dump(d,open(PATH,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('lessons',len(d['lessons']))

@@ -126,6 +126,9 @@ for sub in subs:
         for sec in L.get('sections',[]):
             sec['p']=split_defs(sec.get('p',''))
 data={'grades':grades,'subjects':subs}
+_cp=os.path.join(B,'curriculum.json')
+if os.path.exists(_cp):
+    data['curriculum']=json.load(open(_cp,encoding='utf-8'))
 blob=json.dumps(data,ensure_ascii=False,separators=(',',':'))
 src=open(SHELL,encoding='utf-8').read()
 m=re.search(r'(<script id="data" type="application/json">)(.*?)(</script>)',src,re.S)

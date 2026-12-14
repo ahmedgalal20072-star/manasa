@@ -31,3 +31,4 @@
 .pth:first-child{text-align:right}
 .ptc{font-weight:900;color:var(--brand-d);text-align:center}
 .ptc:first-child{text-align:right;color:#2B3A4A}
+.ptab{grid-template-columns:1.35fr .75fr .8fr 1fr .5fr!important}

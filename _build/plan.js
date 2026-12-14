@@ -36,6 +36,19 @@ function planSpan(a){
   a.forEach(function(x,i){ if(x.length){ if(f<0) f=i; l=i; } });
   return [f,l];
 }
+function cadenceTxt(arr,W){
+  const used=arr.filter(function(a){ return a.length; }).length;
+  if(!used) return '—';
+  const counts=arr.filter(function(a){ return a.length; }).map(function(a){ return a.length; });
+  const mx=Math.max.apply(null,counts), mn=Math.min.apply(null,counts);
+  if(mx===1){
+    const gap=Math.round(W/used);
+    if(gap<=1) return 'كل أسبوع';
+    if(gap===2) return 'درس كل أسبوعين';
+    return 'درس كل '+ar(gap)+' أسابيع';
+  }
+  return (mn===mx? ar(mx) : ar(mn)+'–'+ar(mx))+' كل أسبوع';
+}
 function planDist(s){
   const p=planState(), hp=hpOf(s), total=s.n;
   if(!hp) return {hp:0,total:total,n1:0,n2:0,a1:[],a2:[],f1:-1,l1:-1,f2:-1,l2:-1,ok:true,skip:true};
@@ -98,9 +111,9 @@ function planPage(gid){
     } else {
       const w1s=function(f,l){ return (f<0?'—':ar(f+1)); };
       const w1e=function(f,l){ return (f<0?'—':ar(l+1)); };
-      out='<div class="ptab"><div class="pth"></div><div class="pth">الدروس</div><div class="pth">كل أسبوع</div><div class="pth">يبدأ</div><div class="pth">ينتهي</div>'+
-          '<div class="ptc">الترم الأول</div><div class="ptc">'+ar(d.n1)+'</div><div class="ptc">'+ar(d.hp)+'</div><div class="ptc">'+w1s(d.f1,d.l1)+'</div><div class="ptc">'+w1e(d.f1,d.l1)+'</div>'+
-          '<div class="ptc">الترم الثاني</div><div class="ptc">'+ar(d.n2)+'</div><div class="ptc">'+ar(d.hp)+'</div><div class="ptc">'+w1s(d.f2,d.l2)+'</div><div class="ptc">'+w1e(d.f2,d.l2)+'</div></div>'+
+      out='<div class="ptab"><div class="pth"></div><div class="pth">الدروس</div><div class="pth">التباعد</div><div class="pth">يبدأ</div><div class="pth">ينتهي</div>'+
+          '<div class="ptc">الترم الأول</div><div class="ptc">'+ar(d.n1)+'</div><div class="ptc pcad">'+cadenceTxt(d.a1,d.w1)+'</div><div class="ptc">'+w1s(d.f1,d.l1)+'</div><div class="ptc">'+w1e(d.f1,d.l1)+'</div>'+
+          '<div class="ptc">الترم الثاني</div><div class="ptc">'+ar(d.n2)+'</div><div class="ptc pcad">'+cadenceTxt(d.a2,d.w2)+'</div><div class="ptc">'+w1s(d.f2,d.l2)+'</div><div class="ptc">'+w1e(d.f2,d.l2)+'</div></div>'+
           (d.ok?'':'<div class="warn">المقرر أكبر من أسابيع الخطة — زوّد الحصص أو الأسابيع</div>');
     }
     return '<div class="prow"><div class="pnm">'+s.name+'</div>'+

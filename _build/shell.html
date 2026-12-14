@@ -226,6 +226,11 @@ textarea.need{border-color:#C62828}
 .plan-note{background:#F3FAF3;border:1px solid #D8EAD8;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8;color:#33513A;margin:10px 0}
 .plan-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 2px}
 .plan-grid label{font-size:15px;font-weight:900;color:var(--brand-d)}
+.ptab{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3px 6px;margin-top:6px;font-size:13.5px;line-height:1.7}
+.pth{color:var(--muted);font-weight:700;text-align:center}
+.pth:first-child{text-align:right}
+.ptc{font-weight:900;color:var(--brand-d);text-align:center}
+.ptc:first-child{text-align:right;color:#2B3A4A}
 
 /* ============ روابط مهمة ============ */
 .lnk{display:block}
@@ -810,8 +815,9 @@ function planPage(gid){
     if(d.skip){
       out='<span class="note">مراجعة في آخر الترم (نماذج امتحانات)</span>';
     } else {
-      out='<div><b>الترم الأول:</b> عدد الدروس '+ar(d.n1)+' · الأسابيع '+ar(d.w1)+' · في الأسبوع '+ar(d.hp)+'</div>'+
-          '<div><b>الترم الثاني:</b> عدد الدروس '+ar(d.n2)+' · الأسابيع '+ar(d.w2)+' · في الأسبوع '+ar(d.hp)+'</div>'+
+      out='<div class="ptab"><div class="pth"></div><div class="pth">الدروس</div><div class="pth">الأسابيع</div><div class="pth">كل أسبوع</div>'+
+          '<div class="ptc">الترم الأول</div><div class="ptc">'+ar(d.n1)+'</div><div class="ptc">'+ar(d.w1)+'</div><div class="ptc">'+ar(d.hp)+'</div>'+
+          '<div class="ptc">الترم الثاني</div><div class="ptc">'+ar(d.n2)+'</div><div class="ptc">'+ar(d.w2)+'</div><div class="ptc">'+ar(d.hp)+'</div></div>'+
           (d.ok?'':'<div class="warn">المقرر أكبر من أسابيع الخطة — زوّد الحصص أو الأسابيع</div>');
     }
     return '<div class="prow"><div class="pnm">'+s.name+'</div>'+

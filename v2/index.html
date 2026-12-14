@@ -227,6 +227,11 @@ textarea.need{border-color:#C62828}
 .plan-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 2px}
 .plan-grid label{font-size:15px;font-weight:900;color:var(--brand-d)}
 
+/* ============ روابط مهمة ============ */
+.lnk{display:block}
+.lnk-t{font-size:17px;font-weight:900;color:var(--brand-d);line-height:1.5}
+.lnk-u{font-size:12.5px;color:var(--muted);margin-top:8px;word-break:break-all;direction:ltr;text-align:left}
+
 </style>
 </head>
 <body>
@@ -296,6 +301,8 @@ function home(){
     '<div class="note" style="margin-top:4px">اختيار من متعدد · صح وغلط · مقالي — '+ar(allQ('prep1').length)+' سؤالًا على منهج الصف الأول الإعدادي</div></a>'+
     '<a class="card" href="#/plan" style="display:block;text-align:center"><div style="font-size:18px;font-weight:900">المناهج وخطة الدراسة</div>'+
     '<div class="note" style="margin-top:4px">المقرر من كل كتاب زي ما هو في الأزهر، وتوزيع الدروس على أسابيع الترمين</div></a>'+
+    '<a class="card" href="#/links" style="display:block;text-align:center"><div style="font-size:18px;font-weight:900">روابط مهمة</div>'+
+    '<div class="note" style="margin-top:4px">نتائج ومواقع رسمية — كل لينك بيفتح في تاب جديد</div></a>'+
     '</main>'+SIG);
 }
 
@@ -830,6 +837,41 @@ function planPage(gid){
     '</div></main>'+SIG);
 }
 
+/* ---------------- روابط مهمة */
+const LINKS_KEY='manasa_links_v1';
+function linksCache(){ try{ return JSON.parse(localStorage.getItem(LINKS_KEY)||'null'); }catch(e){ return null; } }
+function linksCard(L){
+  const u=String(L.url||'').trim();
+  if(!/^https?:\/\//i.test(u)) return '';
+  return '<a class="card lnk" href="'+esc(u)+'" target="_blank" rel="noopener">'+
+    '<div class="lnk-t">'+esc(L.title||'')+'</div>'+
+    (L.note?'<div class="note" style="margin:4px 0 0">'+esc(L.note)+'</div>':'')+
+    '<div class="lnk-u">'+esc(u.replace(/^https?:\/\//,''))+' ↗</div></a>';
+}
+function linksRender(list,msg){
+  const box=document.getElementById('linksBox'); if(!box) return;
+  const cards=(list||[]).map(linksCard).filter(function(x){ return !!x; }).join('');
+  box.innerHTML=cards||('<div class="card"><div class="note" style="margin:0">'+(msg||'ما فيش روابط مضافة لحد الآن.')+'</div></div>');
+}
+function linksPage(){
+  const cached=linksCache();
+  setTimeout(function(){
+    fetch('links.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(d){
+        const list=(d&&d.links)||[];
+        try{ localStorage.setItem(LINKS_KEY,JSON.stringify(list)); }catch(e){}
+        linksRender(list);
+      })
+      .catch(function(){ linksRender(cached, 'مش قادر أحمّل ملف الروابط دلوقتي — افتح الصفحة والإنترنت شغال.'); });
+  },0);
+  const first=(cached&&cached.length)?cached.map(linksCard).join(''):'<div class="card"><div class="note" style="margin:0">جارٍ التحميل…</div></div>';
+  return page(topHTML('روابط مهمة','#/home')+'<main>'+
+    '<div class="card"><div style="font-size:18px;font-weight:900;margin-bottom:6px">روابط مهمة</div>'+
+    '<p class="note" style="margin:0">كل بند بيوديك على موقعه في تاب جديد. القائمة بتتقرأ من ملف <b>links.json</b> في المنصة، فأي إضافة بتبان من غير بناء جديد.</p></div>'+
+    '<div id="linksBox">'+first+'</div>'+
+    '</main>'+SIG);
+}
+
 function render(){
   const h=(location.hash||'#/home').replace(/^#\/?/,'').split('/');
   if(h[0]==='quiz') state.gid=h[2]; else if(h[1]) state.gid=h[1];
@@ -843,6 +885,7 @@ function render(){
   else if(h[0]==='bank') html=bankPage(h[1],h[2]);
   else if(h[0]==='books') html=booksPage();
   else if(h[0]==='plan') html=planPage(h[1]);
+  else if(h[0]==='links') html=linksPage();
   else if(h[0]==='soon') html=page(topHTML('قريبًا','#/home')+'<main><div class="card">هذا القسم قيد الإعداد.</div></main>'+SIG);
   else if(h[0]==='quiz'){
     const qback='#/subject/'+h[2]+'/'+h[3];

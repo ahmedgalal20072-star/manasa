@@ -79,8 +79,8 @@ function planPage(gid){
     if(d.skip){
       out='<span class="note">مراجعة في آخر الترم (نماذج امتحانات)</span>';
     } else {
-      out='<div><b>الترم الأول:</b> '+ar(d.n1)+' درسًا · '+ar(d.hp)+' أسبوعيًا · '+ar(d.w1)+' أسبوعًا</div>'+
-          '<div><b>الترم الثاني:</b> '+ar(d.n2)+' درسًا · '+ar(d.hp)+' أسبوعيًا · '+ar(d.w2)+' أسبوعًا</div>'+
+      out='<div><b>الترم الأول:</b> عدد الدروس '+ar(d.n1)+' · الأسابيع '+ar(d.w1)+' · في الأسبوع '+ar(d.hp)+'</div>'+
+          '<div><b>الترم الثاني:</b> عدد الدروس '+ar(d.n2)+' · الأسابيع '+ar(d.w2)+' · في الأسبوع '+ar(d.hp)+'</div>'+
           (d.ok?'':'<div class="warn">المقرر أكبر من أسابيع الخطة — زوّد الحصص أو الأسابيع</div>');
     }
     return '<div class="prow"><div class="pnm">'+s.name+'</div>'+
@@ -95,8 +95,8 @@ function planPage(gid){
     cur+'</div>'+
     '<div class="card"><div class="sec-title" style="margin:0 0 6px;font-size:19px">خطة الدراسة على الترمين</div>'+
     '<div class="plan-note">الأرقام اللي تحت <b>مقترحة</b> وقابلة للتعديل: عدّل عدد أسابيع كل ترم، وعدد الحصص الأسبوعية لأي مادة، والجدول بيتوزّع لوحده، والتعديل بيتحفظ على الجهاز. والدرس محسوب هنا حصة واحدة، فلو الدرس بياخد أكتر من حصة زوّد عدد الحصص.</div>'+
-    '<div class="plan-grid"><label for="pw1">أسابيع الترم الأول</label><input class="pin" id="pw1" type="number" min="1" max="30" step="1" value="'+ar(p.w1)+'">'+
-    '<label for="pw2">أسابيع الترم الثاني</label><input class="pin" id="pw2" type="number" min="1" max="30" step="1" value="'+ar(p.w2)+'"></div>'+
+    '<div class="plan-grid"><label for="pw1">أسابيع الترم الأول</label><input class="pin" id="pw1" type="number" min="1" max="30" step="1" value="'+p.w1+'">'+
+    '<label for="pw2">أسابيع الترم الثاني</label><input class="pin" id="pw2" type="number" min="1" max="30" step="1" value="'+p.w2+'"></div>'+
     '<p class="note" style="margin:8px 0 0">عدد الحصص الأسبوعية لكل مادة (الخانة الصغيرة):</p>'+
     rows+
     '<div class="sec-title" style="margin:18px 0 8px;font-size:18px">جدول الترم الأول أسبوعًا بأسبوع</div>'+

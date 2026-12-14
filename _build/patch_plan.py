@@ -2,7 +2,7 @@
 """يركّب قسم «المناهج وخطة الدراسة» على shell.html النقي (من git)."""
 import os,subprocess
 B=os.path.dirname(os.path.abspath(__file__))
-pristine=subprocess.run(['git','-C',os.path.dirname(B),'show','HEAD:_build/shell.html'],capture_output=True,text=True,check=True).stdout
+pristine=open(os.path.join(B,'shell.base.html'),encoding='utf-8').read()
 css=open(os.path.join(B,'plan_style.css'),encoding='utf-8').read()
 js=open(os.path.join(B,'plan.js'),encoding='utf-8').read()
 sh=pristine

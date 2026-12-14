@@ -96,10 +96,11 @@ function planPage(gid){
     if(d.skip){
       out='<span class="note">مراجعة في آخر الترم (نماذج امتحانات)</span>';
     } else {
-      const wk=function(f,l){ return (f<0?'—':ar(f+1)+'–'+ar(l+1)); };
-      out='<div class="ptab"><div class="pth"></div><div class="pth">الدروس</div><div class="pth">كل أسبوع</div><div class="pth">من</div><div class="pth">إلى</div>'+
-          '<div class="ptc">الترم الأول</div><div class="ptc">'+ar(d.n1)+'</div><div class="ptc">'+ar(d.hp)+'</div><div class="ptc">'+wk(d.f1,d.l1)+'</div><div class="ptc">'+ar(d.w1)+'</div>'+
-          '<div class="ptc">الترم الثاني</div><div class="ptc">'+ar(d.n2)+'</div><div class="ptc">'+ar(d.hp)+'</div><div class="ptc">'+wk(d.f2,d.l2)+'</div><div class="ptc">'+ar(d.w2)+'</div></div>'+
+      const w1s=function(f,l){ return (f<0?'—':ar(f+1)); };
+      const w1e=function(f,l){ return (f<0?'—':ar(l+1)); };
+      out='<div class="ptab"><div class="pth"></div><div class="pth">الدروس</div><div class="pth">كل أسبوع</div><div class="pth">يبدأ</div><div class="pth">ينتهي</div>'+
+          '<div class="ptc">الترم الأول</div><div class="ptc">'+ar(d.n1)+'</div><div class="ptc">'+ar(d.hp)+'</div><div class="ptc">'+w1s(d.f1,d.l1)+'</div><div class="ptc">'+w1e(d.f1,d.l1)+'</div>'+
+          '<div class="ptc">الترم الثاني</div><div class="ptc">'+ar(d.n2)+'</div><div class="ptc">'+ar(d.hp)+'</div><div class="ptc">'+w1s(d.f2,d.l2)+'</div><div class="ptc">'+w1e(d.f2,d.l2)+'</div></div>'+
           (d.ok?'':'<div class="warn">المقرر أكبر من أسابيع الخطة — زوّد الحصص أو الأسابيع</div>');
     }
     return '<div class="prow"><div class="pnm">'+s.name+'</div>'+

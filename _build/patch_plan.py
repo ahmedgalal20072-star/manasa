@@ -39,5 +39,40 @@ once("  chips.forEach(b=>b.onclick=()=>{ state.bankFilter=b.dataset.f; render();
      "  const pw1=document.getElementById('pw1'), pw2=document.getElementById('pw2');\n"
      "  if(pw1) pw1.onchange=()=>{ const v=Math.max(1,Math.min(30,parseInt(pw1.value||'15',10)||15)); planState().w1=v; planSave(); render(); };\n"
      "  if(pw2) pw2.onchange=()=>{ const v=Math.max(1,Math.min(30,parseInt(pw2.value||'15',10)||15)); planState().w2=v; planSave(); render(); };",'bind')
+
+# ---- إصلاحات جودة العرض ----
+# ١) ما يتعرضش فقرة فاضية تحت العنوان، ولا كارت فاضي لدرس مالوش نص
+once("  let body=l.sections.map(x=>'<h3>'+x.h+'</h3><p>'+x.p+'</p>').join('');",
+     "  let body=l.sections.map(x=>'<h3>'+x.h+'</h3>'+((x.p&&x.p.trim())?'<p>'+x.p+'</p>':'')).join('');",'lesson-empty-p')
+once("    '<div class=\"card prose\">'+body+'</div>'+",
+     "    (body?'<div class=\"card prose\">'+body+'</div>':'')+",'lesson-empty-card')
+# ٢) سؤال مطبوع خياراته مش مطابقة لنص الكتاب (a=-1): تنبيه واضح في بنك الأسئلة
+once("""      opts='<div style="margin-top:6px">'+(q.o||[]).map((o,i)=>'<div class="opt'+(i===q.a?' correct':'')+'" style="cursor:default">'+
+        (q.t==='tf'?o:['أ','ب','ج','د'][i]+') '+o)+'</div>').join('')+'</div>';""",
+     """      opts='<div style="margin-top:6px">'+(q.o||[]).map((o,i)=>'<div class="opt'+(i===q.a?' correct':'')+'" style="cursor:default">'+
+        (q.t==='tf'?o:['أ','ب','ج','د'][i]+') '+o)+'</div>').join('')+'</div>';
+      if(q.a===-1) opts+='<p class="note" style="color:#B71C1C">الخيارات المطبوعة مش مطابقة لنص الكتاب — السؤال محتاج مراجعة الشيخ.</p>';""",'bank-a-minus1')
+# ٣) نفس السؤال في الاختبار: ما يتحسبش غلط، ويظهر تنبيه المراجعة
+once("""    if(q.picked!==null){
+      const ok = q.picked===cur.a;
+      inner+='<p class="note" style="color:'+(ok?'#2E7D32':'#C62828')+'">'+(ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+(cur.t==='tf'?cur.o[cur.a]:letters[cur.a]+') '+cur.o[cur.a]))+""",
+     """    if(q.picked!==null){
+      const review=(cur.a===-1);
+      const ok = review?true:(q.picked===cur.a);
+      const msg = review?'السؤال محتاج مراجعة: الخيارات المطبوعة مش مطابقة لنص الكتاب.':(ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+(cur.t==='tf'?cur.o[cur.a]:letters[cur.a]+') '+cur.o[cur.a]));
+      inner+='<p class="note" style="color:'+(review?'#8A6D00':(ok?'#2E7D32':'#C62828'))+'">'+msg+""",'quiz-a-minus1-msg')
+once("    q.picked=+b.dataset.i; if(q.picked===cur.a) q.score++;",
+     "    q.picked=+b.dataset.i; if(cur.a===-1||q.picked===cur.a) q.score++;",'quiz-a-minus1-score')
+
+
+# ---- أسئلة «املأ الفراغ» تتعرض زي المقالي (نص + إظهار الإجابة) ----
+once("    } else if(q.t!=='essay'){", "    } else if(q.t==='mcq'||q.t==='tf'){",'bank-branch')
+once("  const label = {mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل'};",
+     "  const label = {mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل',fill:'املأ الفراغ'};",'bank-label')
+once("      opts='<p class=\"note\">إجابة مقالية — اكتب محاولتك ثم أظهر الإجابة.</p>'+",
+     "      opts='<p class=\"note\">'+(q.t==='fill'?'إجابة الفراغات من الكتاب — اكتب محاولتك ثم أظهر الإجابة.':'إجابة مقالية — اكتب محاولتك ثم أظهر الإجابة.')+'</p>'+",'bank-fill-note')
+once("  const typeLabel={mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل'}[cur.t]||'';",
+     "  const typeLabel={mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل',fill:'املأ الفراغ'}[cur.t]||'';",'quiz-label')
+
 open(os.path.join(B,'shell.html'),'w',encoding='utf-8').write(sh)
 print('shell bytes',len(sh.encode()))

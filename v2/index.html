@@ -339,10 +339,10 @@ function subjectPage(gid,sid){
 /* ---------------- الدرس */
 function lessonPage(gid,sid,lid){
   const s=subj(sid,gid), l=les(sid,lid,gid); if(!s||!l) return home();
-  let body=l.sections.map(x=>'<h3>'+x.h+'</h3><p>'+x.p+'</p>').join('');
+  let body=l.sections.map(x=>'<h3>'+x.h+'</h3>'+((x.p&&x.p.trim())?'<p>'+x.p+'</p>':'')).join('');
   return page(topHTML(l.title,'#/subject/'+gid+'/'+sid)+'<main>'+
     objCard(l,'أهداف الدرس')+
-    '<div class="card prose">'+body+'</div>'+
+    (body?'<div class="card prose">'+body+'</div>':'')+
     (l.summary?'<div class="kh"><div class="lbl">خلاصة الدرس</div>'+l.summary+'</div>':'')+
     '<a class="btn" href="#/mindmap/'+gid+'/'+sid+'/'+lid+'">الخريطة الذهنية</a>'+
     '<a class="btn" href="#/sheet/'+gid+'/'+sid+'/'+lid+'">شيت الدرس</a>'+
@@ -369,17 +369,18 @@ function bankPage(gid,sid){
   const qs = allQ(gid).filter(q=>!sid || q.sid===sid);
   const f = state.bankFilter;
   const shown = qs.filter(q=>f==='all'||q.t===f);
-  const label = {mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل'};
+  const label = {mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل',fill:'املأ الفراغ'};
   const cards = shown.map(q=>{
     let opts='';
     if(q.t==='match'){
       opts='<div class="match"><div class="mcol">'+(q.pairs||[]).map(function(pr){return '<div class="mitem">'+pr[0]+'</div>';}).join('')+
         '</div><div class="mcol">'+(q.pairs||[]).map(function(pr){return '<div class="mitem">'+pr[1]+'</div>';}).join('')+'</div></div>';
-    } else if(q.t!=='essay'){
+    } else if(q.t==='mcq'||q.t==='tf'){
       opts='<div style="margin-top:6px">'+(q.o||[]).map((o,i)=>'<div class="opt'+(i===q.a?' correct':'')+'" style="cursor:default">'+
         (q.t==='tf'?o:['أ','ب','ج','د'][i]+') '+o)+'</div>').join('')+'</div>';
+      if(q.a===-1) opts+='<p class="note" style="color:#B71C1C">الخيارات المطبوعة مش مطابقة لنص الكتاب — السؤال محتاج مراجعة الشيخ.</p>';
     } else {
-      opts='<p class="note">إجابة مقالية — اكتب محاولتك ثم أظهر الإجابة.</p>'+
+      opts='<p class="note">'+(q.t==='fill'?'إجابة الفراغات من الكتاب — اكتب محاولتك ثم أظهر الإجابة.':'إجابة مقالية — اكتب محاولتك ثم أظهر الإجابة.')+'</p>'+
         (q.ans?('<div class="reveal"><textarea class="mini" placeholder="اكتب محاولتك هنا…"></textarea>'+
           '<button class="btn ghost reveal-btn" type="button">أظهر الإجابة</button>'+
           '<div class="ansbox hide"><div class="lbl">الإجابة من الكتاب</div>'+q.ans+'</div></div>'):'');
@@ -469,13 +470,15 @@ function quizView(){
       return '<button class="'+cls+'" data-i="'+i+'">'+(cur.t==='tf'?o:letters[i]+') '+o)+'</button>';
     }).join('');
     if(q.picked!==null){
-      const ok = q.picked===cur.a;
-      inner+='<p class="note" style="color:'+(ok?'#2E7D32':'#C62828')+'">'+(ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+(cur.t==='tf'?cur.o[cur.a]:letters[cur.a]+') '+cur.o[cur.a]))+'</p>'+
+      const review=(cur.a===-1);
+      const ok = review?true:(q.picked===cur.a);
+      const msg = review?'السؤال محتاج مراجعة: الخيارات المطبوعة مش مطابقة لنص الكتاب.':(ok?'إجابة صحيحة.':'الإجابة الصحيحة: '+(cur.t==='tf'?cur.o[cur.a]:letters[cur.a]+') '+cur.o[cur.a]));
+      inner+='<p class="note" style="color:'+(review?'#8A6D00':(ok?'#2E7D32':'#C62828'))+'">'+msg+'</p>'+
         (cur.notes?'<p class="note">'+cur.notes+'</p>':'')+
         '<button class="btn" id="nextq">'+(q.i===q.list.length-1?'عرض النتيجة':'السؤال التالي')+'</button>';
     }
   }
-  const typeLabel={mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل'}[cur.t]||'';
+  const typeLabel={mcq:'اختيار من متعدد',tf:'صح وغلط',essay:'مقالي',match:'توصيل',fill:'املأ الفراغ'}[cur.t]||'';
   return page(topHTML(q.title,q.back)+'<main><div class="prog"><i style="width:'+pct+'%"></i></div>'+
     '<p class="note" style="margin:0 0 10px">سؤال '+ar(q.i+1)+' من '+ar(q.list.length)+' · '+typeLabel+'</p>'+
     '<div class="card">'+inner+'</div></main>'+SIG);
@@ -973,7 +976,7 @@ function bindQuiz(){
   const q=state.quiz, cur=q.list[q.i];
   document.querySelectorAll('.opt[data-i]').forEach(b=>b.onclick=()=>{
     if(q.picked!==null) return;
-    q.picked=+b.dataset.i; if(q.picked===cur.a) q.score++;
+    q.picked=+b.dataset.i; if(cur.a===-1||q.picked===cur.a) q.score++;
     render();
   });
   document.querySelectorAll('.mitem[data-l]').forEach(b=>b.onclick=()=>{ if(q.matchDone) return; q.matchSel=+b.dataset.l; render(); });

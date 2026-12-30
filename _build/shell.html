@@ -331,10 +331,9 @@ function subjectPage(gid,sid){
   const kids=D.subjects.filter(x=>x.parent===sid&&x.g===gid).map(x=>'<a class="subj" href="#/subject/'+gid+'/'+x.id+'"><div class="ic">'+x.icon+'</div>'+
     '<div><div class="nm">'+x.name+'</div><div class="mt">'+ar(x.lessons.length)+' دروس · '+ar(x.lessons.reduce((a,l)=>a+l.questions.length,0))+' سؤال</div></div></a>').join('');
   return page(topHTML(s.name,'#/grade/'+gid)+'<main>'+objCard(s,'أهداف الوحدة')+
-    '<div class="card">'+ls+'</div>'+
+    '<div class="card">'+ls+(kids?'<div class="kids-block" style="margin-top:16px;border-top:1px solid #e4ede4;padding-top:14px">'+kids+'</div>':'')+'</div>'+
     '<a class="btn" href="#/quiz/subject/'+gid+'/'+sid+'">اختبر نفسك في المادة</a>'+
-    '<a class="btn ghost" href="#/bank/'+gid+'/'+sid+'">بنك أسئلة '+s.name+'</a>'+
-    (kids?'<div class="card">'+kids+'</div>':'')+'</main>'+SIG);
+    '<a class="btn ghost" href="#/bank/'+gid+'/'+sid+'">بنك أسئلة '+s.name+'</a></main>'+SIG);
 }
 
 /* ---------------- الدرس */

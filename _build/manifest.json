@@ -75,7 +75,7 @@
     {
      "id": "fiqh-madhahib",
      "name": "فقه المذاهب الأخرى",
-     "icon": "٥",
+     "icon": "م",
      "file": "prep1-fiqh.json"
     }
    ]
@@ -110,7 +110,15 @@
    "name": "الفقه الشافعي",
    "icon": "١",
    "file": "prep3-fiqh-shafii.json",
-   "on": true
+   "on": true,
+   "cards": [
+    {
+     "id": "fiqh-hanafi",
+     "name": "الفقه الحنفي",
+     "icon": "ح",
+     "file": "prep3-fiqh-hanafi.json"
+    }
+   ]
   },
   {
    "id": "aqeedah",
@@ -126,14 +134,6 @@
    "name": "نماذج الامتحانات الاسترشادية",
    "icon": "٣",
    "file": "prep3-namazeg.json",
-   "on": true
-  },
-  {
-   "id": "fiqh-hanafi",
-   "g": "prep3",
-   "name": "الفقه الحنفي",
-   "icon": "٤",
-   "file": "prep3-fiqh-hanafi.json",
    "on": true
   },
   {
